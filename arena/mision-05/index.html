@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Akkorde-on: conciertos en Madrid a precio justo, sin reventa y con QR único." />
+    <title>Akkorde-on · Los acordes de hoy no se repiten</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Se ejecuta antes de pintar: aplica el tema guardado y evita el parpadeo claro/oscuro -->
+    <script>
+      try {
+        const saved = localStorage.getItem('theme')
+        const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.classList.toggle('dark', saved ? saved === 'dark' : prefersDark)
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <!-- NAV -->
+    <header class="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/80 backdrop-blur-lg dark:border-line dark:bg-ink/75">
+      <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <a href="#top" class="flex items-center gap-2 font-display text-2xl tracking-wide uppercase">
+          <span class="grid size-9 place-items-center rounded-full bg-acid text-ink">A</span>
+          Akkorde<span class="text-acid-deep dark:text-acid">-on</span>
+        </a>
+
+        <ul id="menu" class="hidden items-center gap-8 text-sm font-medium md:flex">
+          <li><a class="hover:text-acid-deep dark:hover:text-acid" href="#problema">El problema</a></li>
+          <li><a class="hover:text-acid-deep dark:hover:text-acid" href="#como">Cómo funciona</a></li>
+          <li><a class="hover:text-acid-deep dark:hover:text-acid" href="#cartel">Cartel</a></li>
+          <li><a class="hover:text-acid-deep dark:hover:text-acid" href="#faq">Dudas</a></li>
+        </ul>
+
+        <div class="flex items-center gap-2">
+          <a href="#lista" class="hidden rounded-chip bg-ink px-5 py-2.5 text-sm font-bold text-paper transition hover:scale-105 xs:inline-block dark:bg-acid dark:text-ink">
+            Quiero entrar
+          </a>
+          <button
+            id="menu-toggle"
+            type="button"
+            class="grid size-10 place-items-center rounded-full border border-ink/15 md:hidden dark:border-line"
+            aria-controls="mobile-menu"
+            aria-expanded="false"
+            aria-label="Abrir menú"
+          >
+            <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h10" /></svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Menu movil: oculto hasta que se pulsa el boton -->
+      <div id="mobile-menu" class="hidden border-t border-ink/10 px-4 pb-6 md:hidden dark:border-line">
+        <ul class="flex flex-col gap-1 pt-4 font-display text-3xl uppercase">
+          <li><a class="block py-2" href="#problema">El problema</a></li>
+          <li><a class="block py-2" href="#como">Cómo funciona</a></li>
+          <li><a class="block py-2" href="#cartel">Cartel</a></li>
+          <li><a class="block py-2" href="#faq">Dudas</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="relative isolate overflow-hidden pt-28 pb-16 sm:pt-36 lg:pb-24">
+        <!-- Halo de luz de escenario detras del titular -->
+        <div class="pointer-events-none absolute -top-40 left-1/2 -z-10 size-[42rem] -translate-x-1/2 rounded-full bg-acid/30 blur-3xl dark:bg-acid/15"></div>
+
+        <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr]">
+          <div class="flex flex-col items-start gap-7">
+            <p class="inline-flex items-center gap-2 rounded-chip border border-ink/15 bg-paper px-4 py-1.5 text-xs font-bold tracking-widest uppercase dark:border-line dark:bg-coal">
+              <span class="size-2 rounded-full bg-hot"></span>
+              Madrid · lista de espera abierta
+            </p>
+
+            <h1 class="font-display text-6xl leading-[0.9] uppercase xs:text-7xl sm:text-8xl xl:text-9xl">
+              <span class="block">Los acordes</span>
+              <span class="block text-outline">de hoy</span>
+              <span class="block"><mark class="bg-acid px-2 text-ink">no se</mark> repiten</span>
+            </h1>
+
+            <p class="max-w-lg text-lg text-ink/75 dark:text-smoke">
+              Encuentra conciertos en Madrid que no salen en otras webs y compra tu entrada a precio justo.
+              Sin reventa, sin cargos sorpresa y con un QR que solo es tuyo.
+            </p>
+
+            <div class="flex w-full flex-col gap-3 xs:w-auto xs:flex-row">
+              <a href="#lista" class="rounded-chip bg-acid px-7 py-4 text-center font-bold text-ink shadow-glow transition hover:-translate-y-0.5">
+                Únete a la lista
+              </a>
+              <a href="#como" class="rounded-chip border border-ink/20 px-7 py-4 text-center font-bold transition hover:border-ink dark:border-line dark:hover:border-acid">
+                Cómo funciona →
+              </a>
+            </div>
+
+            <dl class="grid w-full max-w-lg grid-cols-3 gap-4 border-t border-ink/10 pt-6 dark:border-line">
+              <div>
+                <dt class="text-xs text-ink/60 uppercase dark:text-smoke">Gastos</dt>
+                <dd class="font-display text-3xl">1 €</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-ink/60 uppercase dark:text-smoke">QR</dt>
+                <dd class="font-display text-3xl">Único</dd>
+              </div>
+              <div>
+                <dt class="text-xs text-ink/60 uppercase dark:text-smoke">Reventa</dt>
+                <dd class="font-display text-3xl">0 %</dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Entrada de ejemplo: es la "foto de producto" de la landing -->
+          <div class="relative mx-auto w-full max-w-sm">
+            <article class="ticket relative rotate-3 rounded-card bg-acid p-7 text-ink shadow-2xl transition duration-500 hover:rotate-0">
+              <header class="flex items-start justify-between">
+                <p class="text-xs font-bold tracking-widest uppercase">Akkorde-on · Entrada</p>
+                <p class="rounded-chip bg-ink px-3 py-1 text-xs font-bold text-acid">VIE 12 DIC</p>
+              </header>
+              <h2 class="mt-6 font-display text-5xl leading-none uppercase">Marea Baja</h2>
+              <p class="mt-2 text-sm font-medium">Sala El Sótano · Malasaña · 21:30</p>
+
+              <div class="my-6 border-t-2 border-dashed border-ink/40"></div>
+
+              <div class="flex items-end justify-between gap-4">
+                <div id="qr" class="grid size-28 grid-cols-9 gap-0.5 rounded-lg bg-paper p-2" aria-label="Código QR de ejemplo" role="img"></div>
+                <div class="text-right">
+                  <p class="text-xs uppercase">Pagas</p>
+                  <p class="font-display text-4xl">19,00 €</p>
+                  <p class="text-xs">18 € + 1 € de gastos</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

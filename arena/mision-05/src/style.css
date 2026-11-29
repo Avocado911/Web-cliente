@@ -1,0 +1,65 @@
+/* Tailwind v4 con configuracion CSS-first: todo el sistema de diseno vive aqui */
+@import "tailwindcss";
+
+/* Modo oscuro por clase (.dark en <html>) en vez de solo prefers-color-scheme,
+   para que el usuario pueda elegirlo con el boton y se guarde */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Fuentes: Anton para titulares tipo cartel, Space Grotesk para leer */
+  --font-display: "Anton", "Impact", sans-serif;
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+
+  /* Paleta de marca: el lima acido de Akkorde-on sobre negro de sala */
+  --color-acid: #def808;
+  --color-acid-deep: #4f5c00; /* lima oscuro: el acid no se lee como texto sobre fondo claro */
+  --color-ink: #0b0b09;
+  --color-coal: #16160f;
+  --color-line: #2e2e24;
+  --color-smoke: #a3a38f;
+  --color-paper: #f5f4e8;
+  --color-bone: #e6e5d3;
+  --color-hot: #ff3d81; /* rosa de aviso: reventa, precios inflados */
+
+  /* Radios propios: las tarjetas son grandes y redondas, los chips del todo */
+  --radius-card: 1.75rem;
+  --radius-chip: 999px;
+
+  /* Sombra con color: un brillo lima en vez de sombra gris */
+  --shadow-glow: 0 0 0 1px rgb(222 248 8 / 0.25), 0 20px 60px -15px rgb(222 248 8 / 0.45);
+
+  /* Breakpoint extra para moviles anchos (entre 360 y 640) */
+  --breakpoint-xs: 26rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem; /* que el nav fijo no tape el titulo al saltar a un ancla */
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased dark:bg-ink dark:text-paper;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    @apply bg-acid text-ink;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-acid-deep dark:outline-acid;
+  }
+}
+
+/* Entrada con muescas laterales: mascara con dos circulos recortados a media altura */
+@utility ticket {
+  mask: radial-gradient(circle at 0 50%, transparent 0.9rem, #000 0.95rem) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, transparent 0.9rem, #000 0.95rem) right / 51% 100% no-repeat;
+}
+
+/* Texto vaciado (solo borde) para los titulares gigantes */
+@utility text-outline {
+  -webkit-text-stroke: 2px currentColor;
+  color: transparent;
+}
