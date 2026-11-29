@@ -138,6 +138,121 @@
           </div>
         </div>
       </section>
+
+      <!-- CINTA DE GENEROS: la lista va duplicada para que el bucle no tenga salto -->
+      <div class="-rotate-1 overflow-hidden border-y-2 border-ink bg-ink py-4 text-acid dark:border-acid" aria-hidden="true">
+        <div id="marquee" class="flex w-max gap-10 font-display text-3xl uppercase sm:text-4xl">
+          <span>Indie</span><span>✦</span><span>Techno</span><span>✦</span><span>Flamenco</span><span>✦</span><span>Trap</span><span>✦</span><span>Jazz</span><span>✦</span><span>Punk</span><span>✦</span><span>Salsa</span><span>✦</span><span>Shoegaze</span><span>✦</span>
+          <span>Indie</span><span>✦</span><span>Techno</span><span>✦</span><span>Flamenco</span><span>✦</span><span>Trap</span><span>✦</span><span>Jazz</span><span>✦</span><span>Punk</span><span>✦</span><span>Salsa</span><span>✦</span><span>Shoegaze</span><span>✦</span>
+        </div>
+      </div>
+
+      <!-- PROBLEMA -->
+      <section id="problema" class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
+        <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div class="flex flex-col gap-6" data-reveal>
+            <p class="text-sm font-bold tracking-widest text-hot uppercase">¿Te suena?</p>
+            <h2 class="font-display text-5xl leading-none uppercase sm:text-6xl">
+              Encuentras el concierto.<br />
+              <span class="text-ink/40 dark:text-smoke/50">Ya está agotado.</span>
+            </h2>
+            <p class="max-w-md text-lg text-ink/75 dark:text-smoke">
+              Valentino tiene 19 años y vive para la música en directo. La reventa le pidió el triple y la última
+              entrada que compró ya estaba usada: pagó dos veces y casi se queda fuera.
+            </p>
+          </div>
+
+          <!-- La cifra es el gancho: precio oficial contra lo que llego a costar -->
+          <figure class="rounded-card border border-ink/10 bg-bone p-8 sm:p-10 dark:border-line dark:bg-coal" data-reveal>
+            <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2">
+              <p class="font-display text-4xl text-ink/40 line-through decoration-hot decoration-4 dark:text-smoke/60">79,50 €</p>
+              <p class="font-display text-7xl text-hot sm:text-8xl">
+                <span data-count-to="269.30">269,30</span> €
+              </p>
+            </div>
+            <figcaption class="mt-6 flex flex-col gap-3 text-ink/75 dark:text-smoke">
+              Es lo que llegó a costar una entrada de 79,50 € con gastos y cargos en una gran ticketera.
+              <a class="w-fit text-sm font-bold underline decoration-acid-deep underline-offset-4 dark:decoration-acid"
+                href="https://www.ocu.org/consumo-familia/compras-online/noticias/denuncia-ticketmaster-cobro-entradas"
+                target="_blank" rel="noopener">Fuente: OCU ↗</a>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- COMO FUNCIONA: 4 pasos en lista vertical en movil, 2x2 en tablet y fila en escritorio -->
+      <section id="como" class="border-y border-ink/10 bg-bone/60 py-24 dark:border-line dark:bg-coal/60 lg:py-32">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6">
+          <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
+            <h2 class="font-display text-5xl leading-none uppercase sm:text-6xl">Del móvil<br />a la primera fila</h2>
+            <p class="max-w-sm text-ink/75 dark:text-smoke">Cuatro pasos y ni un formulario de más. Tardas menos que en encontrar aparcamiento en Malasaña.</p>
+          </div>
+
+          <ol class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <li class="group flex flex-col gap-4 rounded-card border border-ink/10 bg-paper p-7 transition hover:-translate-y-1 hover:border-ink dark:border-line dark:bg-ink dark:hover:border-acid" data-reveal>
+              <span class="font-display text-6xl text-outline text-ink/30 transition group-hover:text-acid-deep dark:text-smoke/40 dark:group-hover:text-acid">01</span>
+              <h3 class="text-xl font-bold">Busca</h3>
+              <p class="text-ink/70 dark:text-smoke">Filtra por género y por lo cerca que te pilla. Salas pequeñas incluidas.</p>
+            </li>
+            <li class="group flex flex-col gap-4 rounded-card border border-ink/10 bg-paper p-7 transition hover:-translate-y-1 hover:border-ink dark:border-line dark:bg-ink dark:hover:border-acid" data-reveal>
+              <span class="font-display text-6xl text-outline text-ink/30 transition group-hover:text-acid-deep dark:text-smoke/40 dark:group-hover:text-acid">02</span>
+              <h3 class="text-xl font-bold">Compra</h3>
+              <p class="text-ink/70 dark:text-smoke">Pagas en un minuto. El precio que ves es el que pagas: 1 € de gastos y ya.</p>
+            </li>
+            <li class="group flex flex-col gap-4 rounded-card border border-ink/10 bg-paper p-7 transition hover:-translate-y-1 hover:border-ink dark:border-line dark:bg-ink dark:hover:border-acid" data-reveal>
+              <span class="font-display text-6xl text-outline text-ink/30 transition group-hover:text-acid-deep dark:text-smoke/40 dark:group-hover:text-acid">03</span>
+              <h3 class="text-xl font-bold">Recibe tu QR</h3>
+              <p class="text-ink/70 dark:text-smoke">Te llega al móvil al momento. Es único y se activa una hora antes.</p>
+            </li>
+            <li class="group flex flex-col gap-4 rounded-card border border-ink/10 bg-paper p-7 transition hover:-translate-y-1 hover:border-ink dark:border-line dark:bg-ink dark:hover:border-acid" data-reveal>
+              <span class="font-display text-6xl text-outline text-ink/30 transition group-hover:text-acid-deep dark:text-smoke/40 dark:group-hover:text-acid">04</span>
+              <h3 class="text-xl font-bold">Entra</h3>
+              <p class="text-ink/70 dark:text-smoke">Enseñas el QR en la puerta y a disfrutar. Solo sirve una vez.</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- VENTAJAS: rejilla "bento" de 6 columnas en escritorio, cada tarjeta ocupa lo que pide su contenido -->
+      <section class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
+        <h2 class="font-display text-5xl leading-none uppercase sm:text-6xl" data-reveal>Lo que cambia</h2>
+
+        <div class="mt-14 grid gap-5 md:grid-cols-6">
+          <article class="relative overflow-hidden rounded-card bg-acid p-8 text-ink md:col-span-4 md:row-span-2 md:p-12" data-reveal>
+            <p class="text-sm font-bold tracking-widest uppercase">Precio justo</p>
+            <p class="mt-4 font-display text-[7rem] leading-none sm:text-[10rem]">1 €</p>
+            <p class="mt-4 max-w-sm text-lg font-medium">De gastos. Ni gestión, ni servicio, ni «tasa de conveniencia». El precio que ves es el que pagas.</p>
+            <!-- Barras de ecualizador decorativas -->
+            <div class="absolute right-8 bottom-8 hidden h-24 items-end gap-1.5 sm:flex" aria-hidden="true">
+              <span class="eq-bar h-1/2 w-3 rounded-full bg-ink"></span>
+              <span class="eq-bar h-full w-3 rounded-full bg-ink"></span>
+              <span class="eq-bar h-2/3 w-3 rounded-full bg-ink"></span>
+              <span class="eq-bar h-1/3 w-3 rounded-full bg-ink"></span>
+              <span class="eq-bar h-5/6 w-3 rounded-full bg-ink"></span>
+            </div>
+          </article>
+
+          <article class="flex flex-col gap-3 rounded-card border border-ink/10 bg-bone p-8 md:col-span-2 dark:border-line dark:bg-coal" data-reveal>
+            <span class="text-3xl" aria-hidden="true">🔒</span>
+            <h3 class="text-xl font-bold">Entradas seguras</h3>
+            <p class="text-ink/70 dark:text-smoke">Cada entrada lleva un QR único. Nadie puede venderte una usada.</p>
+          </article>
+
+          <article class="flex flex-col gap-3 rounded-card border border-ink/10 bg-bone p-8 md:col-span-2 dark:border-line dark:bg-coal" data-reveal>
+            <span class="text-3xl" aria-hidden="true">♻️</span>
+            <h3 class="text-xl font-bold">Adiós revendedores</h3>
+            <p class="text-ink/70 dark:text-smoke">¿No puedes ir? La revendes al precio original y se genera un QR nuevo.</p>
+          </article>
+
+          <article class="flex flex-col justify-between gap-6 rounded-card bg-ink p-8 text-paper sm:flex-row sm:items-center md:col-span-6 dark:bg-paper dark:text-ink" data-reveal>
+            <div>
+              <h3 class="font-display text-3xl uppercase">Tu plan, en un solo sitio</h3>
+              <p class="mt-2 opacity-70">Conciertos de culto, salas pequeñas y grandes giras. Y avisos cuando tu artista anuncia fecha cerca de ti.</p>
+            </div>
+            <a href="#cartel" class="shrink-0 rounded-chip bg-acid px-6 py-3 text-center font-bold text-ink">Ver el cartel</a>
+          </article>
+        </div>
+      </section>
     </main>
 
     <script type="module" src="/src/main.js"></script>

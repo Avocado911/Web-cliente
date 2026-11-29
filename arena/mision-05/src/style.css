@@ -58,8 +58,9 @@
     radial-gradient(circle at 100% 50%, transparent 0.9rem, #000 0.95rem) right / 51% 100% no-repeat;
 }
 
-/* Texto vaciado (solo borde) para los titulares gigantes */
+/* Texto vaciado (solo borde) para los titulares gigantes. Uso text-fill-color y no color
+   para que el borde siga el color de texto: text-outline text-acid = borde lima */
 @utility text-outline {
   -webkit-text-stroke: 2px currentColor;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
 }
