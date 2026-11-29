@@ -14,6 +14,7 @@
     />
     <!-- Se ejecuta antes de pintar: aplica el tema guardado y evita el parpadeo claro/oscuro -->
     <script>
+      document.documentElement.classList.add('js')
       try {
         const saved = localStorage.getItem('theme')
         const prefersDark = matchMedia('(prefers-color-scheme: dark)').matches
@@ -79,27 +80,27 @@
       <!-- HERO -->
       <section class="relative isolate overflow-hidden pt-28 pb-16 sm:pt-36 lg:pb-24">
         <!-- Halo de luz de escenario detras del titular -->
-        <div class="pointer-events-none absolute -top-40 left-1/2 -z-10 size-[42rem] -translate-x-1/2 rounded-full bg-acid/30 blur-3xl dark:bg-acid/15"></div>
+        <div class="pointer-events-none absolute -top-40 left-1/2 -z-10 size-[42rem] -translate-x-1/2 rounded-full bg-acid/30 blur-3xl motion-safe:animate-glow dark:bg-acid/15"></div>
 
         <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr]">
           <div class="flex flex-col items-start gap-7">
-            <p class="inline-flex items-center gap-2 rounded-chip border border-ink/15 bg-paper px-4 py-1.5 text-xs font-bold tracking-widest uppercase dark:border-line dark:bg-coal">
-              <span class="size-2 rounded-full bg-hot"></span>
+            <p class="inline-flex items-center gap-2 motion-safe:animate-rise rounded-chip border border-ink/15 bg-paper px-4 py-1.5 text-xs font-bold tracking-widest uppercase dark:border-line dark:bg-coal">
+              <span class="relative flex size-2"><span class="absolute inline-flex size-full rounded-full bg-hot opacity-75 motion-safe:animate-ping"></span><span class="relative size-2 rounded-full bg-hot"></span></span>
               Madrid · lista de espera abierta
             </p>
 
-            <h1 class="font-display text-6xl leading-[0.9] uppercase xs:text-7xl sm:text-8xl xl:text-9xl">
-              <span class="block">Los acordes</span>
-              <span class="block text-outline">de hoy</span>
-              <span class="block"><mark class="bg-acid px-2 text-ink">no se</mark> repiten</span>
+            <h1 class="font-display text-5xl leading-[0.9] uppercase xs:text-6xl sm:text-8xl lg:text-7xl xl:text-8xl 2xl:text-9xl">
+              <span class="block motion-safe:animate-rise anim-delay-100">Los acordes</span>
+              <span class="block text-outline motion-safe:animate-rise anim-delay-200">de hoy</span>
+              <span class="block motion-safe:animate-rise anim-delay-300"><mark class="bg-acid px-2 text-ink">no se</mark> repiten</span>
             </h1>
 
-            <p class="max-w-lg text-lg text-ink/75 dark:text-smoke">
+            <p class="max-w-lg text-lg text-ink/75 motion-safe:animate-rise anim-delay-450 dark:text-smoke">
               Encuentra conciertos en Madrid que no salen en otras webs y compra tu entrada a precio justo.
               Sin reventa, sin cargos sorpresa y con un QR que solo es tuyo.
             </p>
 
-            <div class="flex w-full flex-col gap-3 xs:w-auto xs:flex-row">
+            <div class="flex w-full flex-col gap-3 motion-safe:animate-rise anim-delay-550 xs:w-auto xs:flex-row">
               <a href="#lista" class="rounded-chip bg-acid px-7 py-4 text-center font-bold text-ink shadow-glow transition hover:-translate-y-0.5">
                 Únete a la lista
               </a>
@@ -108,7 +109,7 @@
               </a>
             </div>
 
-            <dl class="grid w-full max-w-lg grid-cols-3 gap-4 border-t border-ink/10 pt-6 dark:border-line">
+            <dl class="grid w-full max-w-lg motion-safe:animate-rise anim-delay-650 grid-cols-3 gap-4 border-t border-ink/10 pt-6 dark:border-line">
               <div>
                 <dt class="text-xs text-ink/60 uppercase dark:text-smoke">Gastos</dt>
                 <dd class="font-display text-3xl">1 €</dd>
@@ -125,8 +126,9 @@
           </div>
 
           <!-- Entrada de ejemplo: es la "foto de producto" de la landing -->
-          <div class="relative mx-auto w-full max-w-sm">
-            <article class="ticket relative rotate-3 rounded-card bg-acid p-7 text-ink shadow-2xl transition duration-500 hover:rotate-0">
+          <div class="relative mx-auto w-full max-w-sm motion-safe:animate-rise anim-delay-400">
+            <div class="drop-shadow-2xl motion-safe:animate-float">
+            <article class="ticket relative rotate-3 rounded-card bg-acid p-7 text-ink transition duration-500 hover:rotate-0">
               <header class="flex items-start justify-between">
                 <p class="text-xs font-bold tracking-widest uppercase">Akkorde-on · Entrada</p>
                 <p class="rounded-chip bg-ink px-3 py-1 text-xs font-bold text-acid">VIE 12 DIC</p>
@@ -145,13 +147,14 @@
                 </div>
               </div>
             </article>
+            </div>
           </div>
         </div>
       </section>
 
       <!-- CINTA DE GENEROS: la lista va duplicada para que el bucle no tenga salto -->
       <div class="-rotate-1 overflow-hidden border-y-2 border-ink bg-ink py-4 text-acid dark:border-acid" aria-hidden="true">
-        <div id="marquee" class="flex w-max gap-10 font-display text-3xl uppercase sm:text-4xl">
+        <div id="marquee" class="flex w-max gap-10 motion-safe:animate-marquee font-display text-3xl uppercase sm:text-4xl">
           <span>Indie</span><span>✦</span><span>Techno</span><span>✦</span><span>Flamenco</span><span>✦</span><span>Trap</span><span>✦</span><span>Jazz</span><span>✦</span><span>Punk</span><span>✦</span><span>Salsa</span><span>✦</span><span>Shoegaze</span><span>✦</span>
           <span>Indie</span><span>✦</span><span>Techno</span><span>✦</span><span>Flamenco</span><span>✦</span><span>Trap</span><span>✦</span><span>Jazz</span><span>✦</span><span>Punk</span><span>✦</span><span>Salsa</span><span>✦</span><span>Shoegaze</span><span>✦</span>
         </div>
@@ -234,11 +237,11 @@
             <p class="mt-4 max-w-sm text-lg font-medium">De gastos. Ni gestión, ni servicio, ni «tasa de conveniencia». El precio que ves es el que pagas.</p>
             <!-- Barras de ecualizador decorativas -->
             <div class="absolute right-8 bottom-8 hidden h-24 items-end gap-1.5 sm:flex" aria-hidden="true">
-              <span class="eq-bar h-1/2 w-3 rounded-full bg-ink"></span>
-              <span class="eq-bar h-full w-3 rounded-full bg-ink"></span>
-              <span class="eq-bar h-2/3 w-3 rounded-full bg-ink"></span>
-              <span class="eq-bar h-1/3 w-3 rounded-full bg-ink"></span>
-              <span class="eq-bar h-5/6 w-3 rounded-full bg-ink"></span>
+              <span class="origin-bottom motion-safe:animate-eq anim-delay-0 h-1/2 w-3 rounded-full bg-ink"></span>
+              <span class="origin-bottom motion-safe:animate-eq anim-delay-150 h-full w-3 rounded-full bg-ink"></span>
+              <span class="origin-bottom motion-safe:animate-eq anim-delay-300 h-2/3 w-3 rounded-full bg-ink"></span>
+              <span class="origin-bottom motion-safe:animate-eq anim-delay-450 h-1/3 w-3 rounded-full bg-ink"></span>
+              <span class="origin-bottom motion-safe:animate-eq anim-delay-600 h-5/6 w-3 rounded-full bg-ink"></span>
             </div>
           </article>
 
@@ -321,7 +324,7 @@
           <!-- Sello giratorio con texto en circulo -->
           <svg class="absolute -top-10 -right-10 hidden size-56 opacity-90 md:block" viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="circle" d="M100,100 m-75,0 a75,75 0 1,1 150,0 a75,75 0 1,1 -150,0" /></defs>
-            <g class="stamp origin-center">
+            <g class="origin-center motion-safe:animate-spin-slow [transform-box:fill-box]">
               <text class="fill-ink font-display text-[19px] tracking-[0.2em] uppercase">
                 <textPath href="#circle">Sin reventa ✦ Sin estafas ✦ Sin cargos ✦</textPath>
               </text>
@@ -329,7 +332,7 @@
           </svg>
 
           <div class="grid gap-10 lg:grid-cols-2 lg:items-end">
-            <h2 class="font-display text-6xl leading-[0.9] uppercase sm:text-8xl">Sé de<br />los primeros</h2>
+            <h2 class="font-display text-5xl leading-[0.9] uppercase sm:text-7xl lg:text-8xl">Sé de<br />los primeros</h2>
             <form id="waitlist" class="flex flex-col gap-3" novalidate>
               <label for="email" class="font-bold">Te avisamos cuando abramos en Madrid</label>
               <div class="flex flex-col gap-3 sm:flex-row">
