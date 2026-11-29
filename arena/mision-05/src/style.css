@@ -19,6 +19,7 @@
   --color-smoke: #a3a38f;
   --color-paper: #f5f4e8;
   --color-bone: #e6e5d3;
+  --color-cream: #fbfbf3; /* el fondo del PNG del logo: el circulo que lo rodea es del mismo color */
   --color-hot: #ff3d81; /* rosa de aviso: reventa, precios inflados */
 
   /* Radios propios: las tarjetas son grandes y redondas, los chips del todo */
