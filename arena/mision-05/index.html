@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Akkorde-on: conciertos en Madrid a precio justo, sin reventa y con QR único." />
     <title>Akkorde-on · Los acordes de hoy no se repiten</title>
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/logo.png" type="image/png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -26,9 +26,12 @@
     <!-- NAV -->
     <header class="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/80 backdrop-blur-lg dark:border-line dark:bg-ink/75">
       <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-        <a href="#top" class="flex items-center gap-2 font-display text-2xl tracking-wide uppercase">
-          <span class="grid size-9 place-items-center rounded-full bg-acid text-ink">A</span>
-          Akkorde<span class="text-acid-deep dark:text-acid">-on</span>
+        <!-- Logo original del proyecto: el PNG tiene fondo crema, asi que va dentro de un circulo del mismo color -->
+        <a href="#top" class="flex items-center gap-3 font-display text-2xl tracking-wide uppercase">
+          <span class="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-[#fbfbf3] ring-2 ring-acid transition hover:rotate-[-8deg]">
+            <img src="/logo.png" alt="Logo de Akkorde-on" class="w-11/12 object-contain" width="1280" height="853" />
+          </span>
+          <span class="hidden xs:inline">Akkorde<span class="text-acid-deep dark:text-acid">-on</span></span>
         </a>
 
         <ul id="menu" class="hidden items-center gap-8 text-sm font-medium md:flex">
@@ -92,7 +95,7 @@
             <h1 class="font-display text-5xl leading-[0.9] uppercase xs:text-6xl sm:text-8xl lg:text-7xl xl:text-8xl 2xl:text-9xl">
               <span class="block motion-safe:animate-rise anim-delay-100">Los acordes</span>
               <span class="block text-outline motion-safe:animate-rise anim-delay-200">de hoy</span>
-              <span class="block motion-safe:animate-rise anim-delay-300"><mark class="bg-acid px-2 text-ink">no se</mark> repiten</span>
+              <span class="block motion-safe:animate-rise anim-delay-300"><mark class="inline-block bg-acid px-2 pt-1 leading-[0.85] text-ink">no se</mark> repiten</span>
             </h1>
 
             <p class="max-w-lg text-lg text-ink/75 motion-safe:animate-rise anim-delay-450 dark:text-smoke">
@@ -349,7 +352,12 @@
 
     <footer class="border-t border-ink/10 dark:border-line">
       <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-10 text-sm text-ink/60 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:text-smoke">
-        <p class="font-display text-2xl text-ink uppercase dark:text-paper">Akkorde<span class="text-acid-deep dark:text-acid">-on</span></p>
+        <div class="flex items-center gap-3">
+          <span class="grid size-16 place-items-center overflow-hidden rounded-full bg-[#fbfbf3]">
+            <img src="/logo.png" alt="" class="w-11/12 object-contain" width="1280" height="853" loading="lazy" />
+          </span>
+          <p class="font-display text-2xl text-ink uppercase dark:text-paper">Akkorde<span class="text-acid-deep dark:text-acid">-on</span></p>
+        </div>
         <p>Proyecto de clase · U-tad 2026-27 · Los acordes de hoy no se repiten.</p>
       </div>
     </footer>
