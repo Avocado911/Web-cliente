@@ -21,6 +21,33 @@
   --color-bone: #e6e5d3;
   --color-cream: #fbfbf3; /* el fondo del PNG del logo: el circulo que lo rodea es del mismo color */
   --color-hot: #ff3d81; /* rosa de aviso: reventa, precios inflados */
+  --color-hot-deep: #c4135a; /* rosa oscuro: el hot solo da 2.6-3:1 sobre papel */
+  --color-olive: #5a5a4a; /* texto secundario en claro: 6.3:1 sobre paper, 5.5:1 sobre bone */
+  /* texto atenuado a proposito (tachados, numeros de paso): >= 3.4:1 en los cuatro fondos,
+     el minimo AA para texto grande, y vale igual en claro y en oscuro */
+  --color-dim: #7a7a66;
+
+  /* Espaciado propio: el ritmo vertical de las secciones y el halo del hero */
+  --spacing-section: 6rem;
+  --spacing-section-lg: 8rem;
+  --spacing-halo: 42rem;
+
+  /* Escala de titulares: section y headline crecen con clamp() (min a 360px, max en escritorio),
+     asi todos los titulos de seccion tienen el mismo tamano sin repetir breakpoints */
+  --text-section: clamp(3rem, 2.4rem + 2.5vw, 4.5rem);
+  --text-section--line-height: 1;
+  --text-headline: clamp(3rem, 1.5rem + 6vw, 6rem);
+  --text-headline--line-height: 0.9;
+  --text-giant: 7rem;
+  --text-giant--line-height: 1;
+  --text-mega: 10rem;
+  --text-mega--line-height: 1;
+  --text-stamp: 1.1875rem; /* 19 unidades del SVG del sello */
+
+  /* Interlineados de cartel: letras apretadas como en un poster */
+  --leading-poster: 0.9;
+  --leading-crush: 0.85;
+  --tracking-stamp: 0.2em;
 
   /* Radios propios: las tarjetas son grandes y redondas, los chips del todo */
   --radius-card: 1.75rem;
@@ -93,6 +120,40 @@
   }
 }
 
+/* Tokens semanticos de superficie: el componente pide "fondo", "texto", "borde"... y el tema
+   decide el color. Asi no repito pares claro/oscuro (bg-bone dark:bg-coal) en cada elemento:
+   cambia solo la variable dentro de .dark, como un #define que se redefine por tema.
+   @theme inline hace que la utilidad use var(--surface) directamente y no su valor fijo */
+:root {
+  --surface: var(--color-paper); /* fondo de pagina */
+  --surface-raised: var(--color-bone); /* tarjetas y bandas */
+  --fg: var(--color-ink); /* texto principal */
+  --fg-muted: var(--color-olive); /* texto secundario */
+  --edge: rgb(11 11 9 / 0.15); /* bordes */
+  --accent-text: var(--color-acid-deep); /* lima que se pueda leer */
+  --alert-text: var(--color-hot-deep); /* rosa que se pueda leer */
+}
+
+.dark {
+  --surface: var(--color-ink);
+  --surface-raised: var(--color-coal);
+  --fg: var(--color-paper);
+  --fg-muted: var(--color-smoke);
+  --edge: var(--color-line);
+  --accent-text: var(--color-acid);
+  --alert-text: var(--color-hot);
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-edge: var(--edge);
+  --color-accent: var(--accent-text);
+  --color-alert: var(--alert-text);
+}
+
 /* Retraso de animacion como utilidad funcional: anim-delay-150 = animation-delay 150ms.
    Tailwind no trae animation-delay y asi escalono las entradas sin estilos en linea */
 @utility anim-delay-* {
@@ -118,8 +179,9 @@
   }
 
   body {
-    @apply bg-paper font-sans text-ink antialiased dark:bg-ink dark:text-paper;
-    overflow-x: clip;
+    /* sin overflow-x en body: cada elemento que se sale (halo, cinta, sello) lo recorta su
+       propio contenedor, asi un desborde nuevo se veria en vez de quedar escondido */
+    @apply bg-surface font-sans text-fg antialiased;
   }
 
   ::selection {
@@ -127,7 +189,7 @@
   }
 
   :focus-visible {
-    @apply outline-2 outline-offset-4 outline-acid-deep dark:outline-acid;
+    @apply outline-2 outline-offset-4 outline-accent;
   }
 }
 

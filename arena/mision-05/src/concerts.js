@@ -8,7 +8,9 @@ const concerts = [
   { artist: 'Los Desahuciados', genre: 'Punk', venue: 'Gruta 77', area: 'Carabanchel', day: 19, month: 'DIC', time: '21:30', price: 10, left: 95, total: 250, cover: 'acid' },
 ]
 
-// clases de cada portada: asi el color sale de los tokens del tema y no de hex sueltos
+// clases de cada portada: asi el color sale de los tokens del tema y no de hex sueltos.
+// La portada es igual en los dos temas; el resto de la tarjeta usa tokens semanticos
+// (surface, edge, muted, accent) y cambia sola con .dark
 const coverStyles = {
   acid: 'bg-acid text-ink',
   hot: 'bg-hot text-ink',
@@ -21,28 +23,28 @@ function concertCard(c) {
 
   return `
     <li data-genre="${c.genre}" data-reveal>
-      <article class="group flex h-full flex-col overflow-hidden rounded-card border border-line bg-coal transition duration-300 hover:-translate-y-1 hover:border-acid hover:shadow-glow dark:bg-ink">
+      <article class="group flex h-full flex-col overflow-hidden rounded-card border border-edge bg-surface transition duration-300 hover:-translate-y-1 hover:border-accent hover:shadow-glow">
         <div class="relative flex h-40 items-end justify-between overflow-hidden p-5 ${coverStyles[c.cover]}">
-          <span class="absolute -right-4 -bottom-10 font-display text-[10rem] leading-none opacity-15 transition duration-500 group-hover:scale-110" aria-hidden="true">${c.artist[0]}</span>
+          <span class="absolute -right-4 -bottom-10 font-display text-mega opacity-15 transition duration-500 group-hover:scale-110" aria-hidden="true">${c.artist[0]}</span>
           <p class="font-display text-5xl leading-none">${c.day}<span class="block text-lg">${c.month}</span></p>
           <p class="relative rounded-chip bg-ink px-3 py-1 text-xs font-bold text-paper uppercase">${c.genre}</p>
         </div>
         <div class="flex flex-1 flex-col gap-4 p-6">
           <div>
-            <h3 class="font-display text-3xl uppercase transition group-hover:text-acid">${c.artist}</h3>
-            <p class="mt-1 text-sm text-smoke">${c.venue} · ${c.area} · ${c.time}</p>
+            <h3 class="font-display text-3xl uppercase transition group-hover:text-accent">${c.artist}</h3>
+            <p class="mt-1 text-sm text-muted">${c.venue} · ${c.area} · ${c.time}</p>
           </div>
           <div>
-            <div class="flex justify-between text-xs text-smoke">
-              <span>${almostGone ? '<strong class="text-hot">¡Últimas!</strong>' : 'Vendidas'}</span>
+            <div class="flex justify-between text-xs text-muted">
+              <span>${almostGone ? '<strong class="text-alert">¡Últimas!</strong>' : 'Vendidas'}</span>
               <span>Quedan ${c.left}</span>
             </div>
-            <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
+            <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-fg/10">
               <div class="h-full rounded-full ${almostGone ? 'bg-hot' : 'bg-acid'}" style="width: ${soldPercent}%"></div>
             </div>
           </div>
-          <div class="mt-auto flex items-center justify-between gap-4 border-t border-line pt-4">
-            <p><span class="font-display text-3xl">${c.price + 1} €</span> <span class="text-xs text-smoke">(${c.price} + 1)</span></p>
+          <div class="mt-auto flex items-center justify-between gap-4 border-t border-edge pt-4">
+            <p><span class="font-display text-3xl">${c.price + 1} €</span> <span class="text-xs text-muted">(${c.price} + 1)</span></p>
             <a href="#lista" class="rounded-chip bg-acid px-5 py-2.5 text-sm font-bold text-ink transition hover:scale-105">Comprar</a>
           </div>
         </div>
@@ -52,7 +54,7 @@ function concertCard(c) {
 
 function filterButton(label, active) {
   return `<button type="button" data-filter="${label}" aria-pressed="${active}"
-    class="rounded-chip border border-line px-4 py-2 text-sm font-bold transition hover:border-acid aria-pressed:border-acid aria-pressed:bg-acid aria-pressed:text-ink">${label}</button>`
+    class="rounded-chip border border-edge px-4 py-2 text-sm font-bold transition hover:border-accent aria-pressed:border-acid aria-pressed:bg-acid aria-pressed:text-ink">${label}</button>`
 }
 
 export function renderConcerts() {

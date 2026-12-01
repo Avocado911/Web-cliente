@@ -24,21 +24,21 @@
   </head>
   <body>
     <!-- NAV -->
-    <header class="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/80 backdrop-blur-lg dark:border-line dark:bg-ink/75">
+    <header class="fixed inset-x-0 top-0 z-50 border-b border-edge bg-surface/80 backdrop-blur-lg">
       <nav class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
         <!-- Logo original del proyecto: el PNG tiene fondo crema, asi que va dentro de un circulo del mismo color -->
         <a href="#top" class="flex items-center gap-3 font-display text-2xl tracking-wide uppercase">
-          <span class="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-cream ring-2 ring-acid transition hover:rotate-[-8deg]">
+          <span class="grid size-12 shrink-0 place-items-center overflow-hidden rounded-full bg-cream ring-2 ring-acid transition hover:-rotate-8">
             <img src="/logo.png" alt="Logo de Akkorde-on" class="w-11/12 object-contain" width="1280" height="853" />
           </span>
-          <span class="hidden xs:inline">Akkorde<span class="text-acid-deep dark:text-acid">-on</span></span>
+          <span class="hidden xs:inline">Akkorde<span class="text-accent">-on</span></span>
         </a>
 
         <ul id="menu" class="hidden items-center gap-8 text-sm font-medium md:flex">
-          <li><a class="hover:text-acid-deep dark:hover:text-acid" href="#problema">El problema</a></li>
-          <li><a class="hover:text-acid-deep dark:hover:text-acid" href="#como">Cómo funciona</a></li>
-          <li><a class="hover:text-acid-deep dark:hover:text-acid" href="#cartel">Cartel</a></li>
-          <li><a class="hover:text-acid-deep dark:hover:text-acid" href="#faq">Dudas</a></li>
+          <li><a class="hover:text-accent" href="#problema">El problema</a></li>
+          <li><a class="hover:text-accent" href="#como">Cómo funciona</a></li>
+          <li><a class="hover:text-accent" href="#cartel">Cartel</a></li>
+          <li><a class="hover:text-accent" href="#faq">Dudas</a></li>
         </ul>
 
         <div class="flex items-center gap-2">
@@ -49,7 +49,7 @@
           <button
             id="theme-toggle"
             type="button"
-            class="grid size-10 place-items-center rounded-full border border-ink/15 transition hover:rotate-12 dark:border-line"
+            class="grid size-10 place-items-center rounded-full border border-edge transition hover:rotate-12"
             aria-label="Cambiar entre modo claro y oscuro"
           >
             <svg class="size-5 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" /></svg>
@@ -58,7 +58,7 @@
           <button
             id="menu-toggle"
             type="button"
-            class="grid size-10 place-items-center rounded-full border border-ink/15 md:hidden dark:border-line"
+            class="grid size-10 place-items-center rounded-full border border-edge md:hidden"
             aria-controls="mobile-menu"
             aria-expanded="false"
             aria-label="Abrir menú"
@@ -69,7 +69,7 @@
       </nav>
 
       <!-- Menu movil: oculto hasta que se pulsa el boton -->
-      <div id="mobile-menu" class="hidden border-t border-ink/10 px-4 pb-6 md:hidden dark:border-line">
+      <div id="mobile-menu" class="hidden border-t border-edge px-4 pb-6 md:hidden">
         <ul class="flex flex-col gap-1 pt-4 font-display text-3xl uppercase">
           <li><a class="block py-2" href="#problema">El problema</a></li>
           <li><a class="block py-2" href="#como">Cómo funciona</a></li>
@@ -83,22 +83,22 @@
       <!-- HERO -->
       <section class="relative isolate overflow-hidden pt-28 pb-16 sm:pt-36 lg:pb-24">
         <!-- Halo de luz de escenario detras del titular -->
-        <div class="pointer-events-none absolute -top-40 left-1/2 -z-10 size-[42rem] -translate-x-1/2 rounded-full bg-acid/30 blur-3xl motion-safe:animate-glow dark:bg-acid/15"></div>
+        <div class="pointer-events-none absolute -top-40 left-1/2 -z-10 size-halo -translate-x-1/2 rounded-full bg-acid/30 blur-3xl motion-safe:animate-glow dark:bg-acid/15"></div>
 
         <div class="mx-auto grid max-w-7xl items-center gap-14 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr]">
           <div class="flex flex-col items-start gap-7">
-            <p class="inline-flex items-center gap-2 motion-safe:animate-rise rounded-chip border border-ink/15 bg-paper px-4 py-1.5 text-xs font-bold tracking-widest uppercase dark:border-line dark:bg-coal">
+            <p class="inline-flex items-center gap-2 motion-safe:animate-rise rounded-chip border border-edge bg-raised px-4 py-1.5 text-xs font-bold tracking-widest uppercase">
               <span class="relative flex size-2"><span class="absolute inline-flex size-full rounded-full bg-hot opacity-75 motion-safe:animate-ping"></span><span class="relative size-2 rounded-full bg-hot"></span></span>
               Madrid · lista de espera abierta
             </p>
 
-            <h1 class="font-display text-5xl leading-[0.9] uppercase xs:text-6xl sm:text-8xl lg:text-7xl xl:text-8xl 2xl:text-9xl">
+            <h1 class="font-display text-5xl leading-poster uppercase xs:text-6xl sm:text-8xl lg:text-7xl xl:text-8xl 2xl:text-9xl">
               <span class="block motion-safe:animate-rise anim-delay-100">Los acordes</span>
               <span class="block text-outline motion-safe:animate-rise anim-delay-200">de hoy</span>
-              <span class="block motion-safe:animate-rise anim-delay-300"><mark class="inline-block bg-acid px-2 pt-1 leading-[0.85] text-ink">no se</mark> repiten</span>
+              <span class="block motion-safe:animate-rise anim-delay-300"><mark class="inline-block bg-acid px-2 pt-1 leading-crush text-ink">no se</mark> repiten</span>
             </h1>
 
-            <p class="max-w-lg text-lg text-ink/75 motion-safe:animate-rise anim-delay-450 dark:text-smoke">
+            <p class="max-w-lg text-lg text-muted motion-safe:animate-rise anim-delay-450">
               Encuentra conciertos en Madrid que no salen en otras webs y compra tu entrada a precio justo.
               Sin reventa, sin cargos sorpresa y con un QR que solo es tuyo.
             </p>
@@ -107,22 +107,22 @@
               <a href="#lista" class="rounded-chip bg-acid px-7 py-4 text-center font-bold text-ink shadow-glow transition hover:-translate-y-0.5">
                 Únete a la lista
               </a>
-              <a href="#como" class="rounded-chip border border-ink/20 px-7 py-4 text-center font-bold transition hover:border-ink dark:border-line dark:hover:border-acid">
+              <a href="#como" class="rounded-chip border border-edge px-7 py-4 text-center font-bold transition hover:border-accent">
                 Cómo funciona →
               </a>
             </div>
 
-            <dl class="grid w-full max-w-lg motion-safe:animate-rise anim-delay-650 grid-cols-3 gap-4 border-t border-ink/10 pt-6 dark:border-line">
+            <dl class="grid w-full max-w-lg motion-safe:animate-rise anim-delay-650 grid-cols-3 gap-4 border-t border-edge pt-6">
               <div>
-                <dt class="text-xs text-ink/60 uppercase dark:text-smoke">Gastos</dt>
+                <dt class="text-xs text-muted uppercase">Gastos</dt>
                 <dd class="font-display text-3xl">1 €</dd>
               </div>
               <div>
-                <dt class="text-xs text-ink/60 uppercase dark:text-smoke">QR</dt>
+                <dt class="text-xs text-muted uppercase">QR</dt>
                 <dd class="font-display text-3xl">Único</dd>
               </div>
               <div>
-                <dt class="text-xs text-ink/60 uppercase dark:text-smoke">Reventa</dt>
+                <dt class="text-xs text-muted uppercase">Reventa</dt>
                 <dd class="font-display text-3xl">0 %</dd>
               </div>
             </dl>
@@ -155,40 +155,44 @@
         </div>
       </section>
 
-      <!-- CINTA DE GENEROS: la lista va duplicada para que el bucle no tenga salto -->
-      <div class="-rotate-1 overflow-hidden border-y-2 border-ink bg-ink py-4 text-acid dark:border-acid" aria-hidden="true">
+      <!-- CINTA DE GENEROS: la lista va duplicada para que el bucle no tenga salto.
+           Al girarla, sus esquinas se salen de la pantalla: el envoltorio la recorta (overflow-hidden)
+           y deja sitio arriba y abajo (py-3); -mx-4 la ensancha para que no se vean los bordes inclinados -->
+      <div class="overflow-hidden py-3" aria-hidden="true">
+      <div class="-mx-4 -rotate-1 overflow-hidden border-y-2 border-ink bg-ink py-4 text-acid dark:border-acid">
         <div id="marquee" class="flex w-max gap-10 motion-safe:animate-marquee font-display text-3xl uppercase sm:text-4xl">
           <span>Indie</span><span>✦</span><span>Techno</span><span>✦</span><span>Flamenco</span><span>✦</span><span>Trap</span><span>✦</span><span>Jazz</span><span>✦</span><span>Punk</span><span>✦</span><span>Salsa</span><span>✦</span><span>Shoegaze</span><span>✦</span>
           <span>Indie</span><span>✦</span><span>Techno</span><span>✦</span><span>Flamenco</span><span>✦</span><span>Trap</span><span>✦</span><span>Jazz</span><span>✦</span><span>Punk</span><span>✦</span><span>Salsa</span><span>✦</span><span>Shoegaze</span><span>✦</span>
         </div>
       </div>
+      </div>
 
       <!-- PROBLEMA -->
-      <section id="problema" class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
+      <section id="problema" class="mx-auto max-w-7xl px-4 py-section sm:px-6 lg:py-section-lg">
         <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
           <div class="flex flex-col gap-6" data-reveal>
-            <p class="text-sm font-bold tracking-widest text-hot uppercase">¿Te suena?</p>
-            <h2 class="font-display text-5xl leading-none uppercase sm:text-6xl">
+            <p class="text-sm font-bold tracking-widest text-alert uppercase">¿Te suena?</p>
+            <h2 class="font-display text-section uppercase">
               Encuentras el concierto.<br />
-              <span class="text-ink/40 dark:text-smoke/50">Ya está agotado.</span>
+              <span class="text-dim">Ya está agotado.</span>
             </h2>
-            <p class="max-w-md text-lg text-ink/75 dark:text-smoke">
+            <p class="max-w-md text-lg text-muted">
               Valentino tiene 19 años y vive para la música en directo. La reventa le pidió el triple y la última
               entrada que compró ya estaba usada: pagó dos veces y casi se queda fuera.
             </p>
           </div>
 
           <!-- La cifra es el gancho: precio oficial contra lo que llego a costar -->
-          <figure class="rounded-card border border-ink/10 bg-bone p-8 sm:p-10 dark:border-line dark:bg-coal" data-reveal>
+          <figure class="rounded-card border border-edge bg-raised p-8 sm:p-10" data-reveal>
             <div class="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-              <p class="font-display text-4xl text-ink/40 line-through decoration-hot decoration-4 dark:text-smoke/60">79,50 €</p>
-              <p class="font-display text-7xl text-hot sm:text-8xl">
+              <p class="font-display text-4xl text-dim line-through decoration-hot decoration-4">79,50 €</p>
+              <p class="font-display text-7xl text-alert sm:text-8xl">
                 <span data-count-to="269.30">269,30</span> €
               </p>
             </div>
-            <figcaption class="mt-6 flex flex-col gap-3 text-ink/75 dark:text-smoke">
+            <figcaption class="mt-6 flex flex-col gap-3 text-muted">
               Es lo que llegó a costar una entrada de 79,50 € con gastos y cargos en una gran ticketera.
-              <a class="w-fit text-sm font-bold underline decoration-acid-deep underline-offset-4 dark:decoration-acid"
+              <a class="w-fit text-sm font-bold underline decoration-accent underline-offset-4"
                 href="https://www.ocu.org/consumo-familia/compras-online/noticias/denuncia-ticketmaster-cobro-entradas"
                 target="_blank" rel="noopener">Fuente: OCU ↗</a>
             </figcaption>
@@ -197,46 +201,46 @@
       </section>
 
       <!-- COMO FUNCIONA: 4 pasos en lista vertical en movil, 2x2 en tablet y fila en escritorio -->
-      <section id="como" class="border-y border-ink/10 bg-bone/60 py-24 dark:border-line dark:bg-coal/60 lg:py-32">
+      <section id="como" class="border-y border-edge bg-raised/60 py-section lg:py-section-lg">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
           <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end" data-reveal>
-            <h2 class="font-display text-5xl leading-none uppercase sm:text-6xl">Del móvil<br />a la primera fila</h2>
-            <p class="max-w-sm text-ink/75 dark:text-smoke">Cuatro pasos y ni un formulario de más. Tardas menos que en encontrar aparcamiento en Malasaña.</p>
+            <h2 class="font-display text-section uppercase">Del móvil<br />a la primera fila</h2>
+            <p class="max-w-sm text-muted">Cuatro pasos y ni un formulario de más. Tardas menos que en encontrar aparcamiento en Malasaña.</p>
           </div>
 
           <ol class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            <li class="group flex flex-col gap-4 rounded-card border border-ink/10 bg-paper p-7 transition hover:-translate-y-1 hover:border-ink dark:border-line dark:bg-ink dark:hover:border-acid" data-reveal>
-              <span class="font-display text-6xl text-outline text-ink/30 transition group-hover:text-acid-deep dark:text-smoke/40 dark:group-hover:text-acid">01</span>
+            <li class="group flex flex-col gap-4 rounded-card border border-edge bg-surface p-7 transition hover:-translate-y-1 hover:border-accent" data-reveal>
+              <span class="font-display text-6xl text-outline text-dim transition group-hover:text-accent">01</span>
               <h3 class="text-xl font-bold">Busca</h3>
-              <p class="text-ink/70 dark:text-smoke">Filtra por género y por lo cerca que te pilla. Salas pequeñas incluidas.</p>
+              <p class="text-muted">Filtra por género y por lo cerca que te pilla. Salas pequeñas incluidas.</p>
             </li>
-            <li class="group flex flex-col gap-4 rounded-card border border-ink/10 bg-paper p-7 transition hover:-translate-y-1 hover:border-ink dark:border-line dark:bg-ink dark:hover:border-acid" data-reveal>
-              <span class="font-display text-6xl text-outline text-ink/30 transition group-hover:text-acid-deep dark:text-smoke/40 dark:group-hover:text-acid">02</span>
+            <li class="group flex flex-col gap-4 rounded-card border border-edge bg-surface p-7 transition hover:-translate-y-1 hover:border-accent" data-reveal>
+              <span class="font-display text-6xl text-outline text-dim transition group-hover:text-accent">02</span>
               <h3 class="text-xl font-bold">Compra</h3>
-              <p class="text-ink/70 dark:text-smoke">Pagas en un minuto. El precio que ves es el que pagas: 1 € de gastos y ya.</p>
+              <p class="text-muted">Pagas en un minuto. El precio que ves es el que pagas: 1 € de gastos y ya.</p>
             </li>
-            <li class="group flex flex-col gap-4 rounded-card border border-ink/10 bg-paper p-7 transition hover:-translate-y-1 hover:border-ink dark:border-line dark:bg-ink dark:hover:border-acid" data-reveal>
-              <span class="font-display text-6xl text-outline text-ink/30 transition group-hover:text-acid-deep dark:text-smoke/40 dark:group-hover:text-acid">03</span>
+            <li class="group flex flex-col gap-4 rounded-card border border-edge bg-surface p-7 transition hover:-translate-y-1 hover:border-accent" data-reveal>
+              <span class="font-display text-6xl text-outline text-dim transition group-hover:text-accent">03</span>
               <h3 class="text-xl font-bold">Recibe tu QR</h3>
-              <p class="text-ink/70 dark:text-smoke">Te llega al móvil al momento. Es único y se activa una hora antes.</p>
+              <p class="text-muted">Te llega al móvil al momento. Es único y se activa una hora antes.</p>
             </li>
-            <li class="group flex flex-col gap-4 rounded-card border border-ink/10 bg-paper p-7 transition hover:-translate-y-1 hover:border-ink dark:border-line dark:bg-ink dark:hover:border-acid" data-reveal>
-              <span class="font-display text-6xl text-outline text-ink/30 transition group-hover:text-acid-deep dark:text-smoke/40 dark:group-hover:text-acid">04</span>
+            <li class="group flex flex-col gap-4 rounded-card border border-edge bg-surface p-7 transition hover:-translate-y-1 hover:border-accent" data-reveal>
+              <span class="font-display text-6xl text-outline text-dim transition group-hover:text-accent">04</span>
               <h3 class="text-xl font-bold">Entra</h3>
-              <p class="text-ink/70 dark:text-smoke">Enseñas el QR en la puerta y a disfrutar. Solo sirve una vez.</p>
+              <p class="text-muted">Enseñas el QR en la puerta y a disfrutar. Solo sirve una vez.</p>
             </li>
           </ol>
         </div>
       </section>
 
       <!-- VENTAJAS: rejilla "bento" de 6 columnas en escritorio, cada tarjeta ocupa lo que pide su contenido -->
-      <section class="mx-auto max-w-7xl px-4 py-24 sm:px-6 lg:py-32">
-        <h2 class="font-display text-5xl leading-none uppercase sm:text-6xl" data-reveal>Lo que cambia</h2>
+      <section class="mx-auto max-w-7xl px-4 py-section sm:px-6 lg:py-section-lg">
+        <h2 class="font-display text-section uppercase" data-reveal>Lo que cambia</h2>
 
         <div class="mt-14 grid gap-5 md:grid-cols-6">
           <article class="relative overflow-hidden rounded-card bg-acid p-8 text-ink md:col-span-4 md:row-span-2 md:p-12" data-reveal>
             <p class="text-sm font-bold tracking-widest uppercase">Precio justo</p>
-            <p class="mt-4 font-display text-[7rem] leading-none sm:text-[10rem]">1 €</p>
+            <p class="mt-4 font-display text-giant sm:text-mega">1 €</p>
             <p class="mt-4 max-w-sm text-lg font-medium">De gastos. Ni gestión, ni servicio, ni «tasa de conveniencia». El precio que ves es el que pagas.</p>
             <!-- Barras de ecualizador decorativas -->
             <div class="absolute right-8 bottom-8 hidden h-24 items-end gap-1.5 sm:flex" aria-hidden="true">
@@ -248,19 +252,19 @@
             </div>
           </article>
 
-          <article class="flex flex-col gap-3 rounded-card border border-ink/10 bg-bone p-8 md:col-span-2 dark:border-line dark:bg-coal" data-reveal>
+          <article class="flex flex-col gap-3 rounded-card border border-edge bg-raised p-8 md:col-span-2" data-reveal>
             <span class="text-3xl" aria-hidden="true">🔒</span>
             <h3 class="text-xl font-bold">Entradas seguras</h3>
-            <p class="text-ink/70 dark:text-smoke">Cada entrada lleva un QR único. Nadie puede venderte una usada.</p>
+            <p class="text-muted">Cada entrada lleva un QR único. Nadie puede venderte una usada.</p>
           </article>
 
-          <article class="flex flex-col gap-3 rounded-card border border-ink/10 bg-bone p-8 md:col-span-2 dark:border-line dark:bg-coal" data-reveal>
+          <article class="flex flex-col gap-3 rounded-card border border-edge bg-raised p-8 md:col-span-2" data-reveal>
             <span class="text-3xl" aria-hidden="true">♻️</span>
             <h3 class="text-xl font-bold">Adiós revendedores</h3>
-            <p class="text-ink/70 dark:text-smoke">¿No puedes ir? La revendes al precio original y se genera un QR nuevo.</p>
+            <p class="text-muted">¿No puedes ir? La revendes al precio original y se genera un QR nuevo.</p>
           </article>
 
-          <article class="flex flex-col justify-between gap-6 rounded-card bg-ink p-8 text-paper sm:flex-row sm:items-center md:col-span-6 dark:bg-paper dark:text-ink" data-reveal>
+          <article class="flex flex-col justify-between gap-6 rounded-card bg-fg p-8 text-surface sm:flex-row sm:items-center md:col-span-6" data-reveal>
             <div>
               <h3 class="font-display text-3xl uppercase">Tu plan, en un solo sitio</h3>
               <p class="mt-2 opacity-70">Conciertos de culto, salas pequeñas y grandes giras. Y avisos cuando tu artista anuncia fecha cerca de ti.</p>
@@ -271,12 +275,12 @@
       </section>
 
       <!-- CARTEL: las tarjetas las pinta concerts.js a partir de un array de datos -->
-      <section id="cartel" class="bg-ink py-24 text-paper lg:py-32 dark:bg-coal">
+      <section id="cartel" class="bg-raised py-section lg:py-section-lg">
         <div class="mx-auto max-w-7xl px-4 sm:px-6">
           <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between" data-reveal>
             <div>
-              <p class="text-sm font-bold tracking-widest text-acid uppercase">Esta semana en Madrid</p>
-              <h2 class="mt-3 font-display text-5xl leading-none uppercase sm:text-7xl">El cartel</h2>
+              <p class="text-sm font-bold tracking-widest text-accent uppercase">Esta semana en Madrid</p>
+              <h2 class="mt-3 font-display text-section uppercase">El cartel</h2>
             </div>
             <!-- Filtros: botones con aria-pressed, el JS esconde las tarjetas que no encajan -->
             <div id="filters" class="flex flex-wrap gap-2" role="group" aria-label="Filtrar por género"></div>
@@ -287,31 +291,31 @@
       </section>
 
       <!-- FAQ: details/summary nativo, accesible sin JS -->
-      <section id="faq" class="mx-auto max-w-3xl px-4 py-24 sm:px-6 lg:py-32">
-        <h2 class="text-center font-display text-5xl leading-none uppercase sm:text-6xl" data-reveal>Dudas</h2>
+      <section id="faq" class="mx-auto max-w-3xl px-4 py-section sm:px-6 lg:py-section-lg">
+        <h2 class="text-center font-display text-section uppercase" data-reveal>Dudas</h2>
         <div class="mt-12 flex flex-col gap-3">
-          <details class="group rounded-card border border-ink/10 bg-bone p-6 open:bg-acid open:text-ink dark:border-line dark:bg-coal dark:open:bg-acid" data-reveal>
+          <details class="group rounded-card border border-edge bg-raised p-6 open:bg-acid open:text-ink" data-reveal>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
               ¿De verdad solo 1 € de gastos?
               <span class="text-2xl transition group-open:rotate-45" aria-hidden="true">+</span>
             </summary>
             <p class="mt-4">Sí. Lo que cobra la sala más 1 € por entrada para mantener la plataforma. Sin sorpresas al final del pago.</p>
           </details>
-          <details class="group rounded-card border border-ink/10 bg-bone p-6 open:bg-acid open:text-ink dark:border-line dark:bg-coal dark:open:bg-acid" data-reveal>
+          <details class="group rounded-card border border-edge bg-raised p-6 open:bg-acid open:text-ink" data-reveal>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
               ¿Y si al final no puedo ir?
               <span class="text-2xl transition group-open:rotate-45" aria-hidden="true">+</span>
             </summary>
             <p class="mt-4">La pones a la venta dentro de la app al precio original. Cuando alguien la compra, tu QR deja de valer y se genera uno nuevo para esa persona.</p>
           </details>
-          <details class="group rounded-card border border-ink/10 bg-bone p-6 open:bg-acid open:text-ink dark:border-line dark:bg-coal dark:open:bg-acid" data-reveal>
+          <details class="group rounded-card border border-edge bg-raised p-6 open:bg-acid open:text-ink" data-reveal>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
               ¿Por qué el QR sale una hora antes?
               <span class="text-2xl transition group-open:rotate-45" aria-hidden="true">+</span>
             </summary>
             <p class="mt-4">Para que nadie pueda hacerle una captura y venderla por ahí. Hasta entonces ves tu entrada, pero no el código.</p>
           </details>
-          <details class="group rounded-card border border-ink/10 bg-bone p-6 open:bg-acid open:text-ink dark:border-line dark:bg-coal dark:open:bg-acid" data-reveal>
+          <details class="group rounded-card border border-edge bg-raised p-6 open:bg-acid open:text-ink" data-reveal>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold">
               ¿Puedo comprar para mis amigos?
               <span class="text-2xl transition group-open:rotate-45" aria-hidden="true">+</span>
@@ -322,25 +326,25 @@
       </section>
 
       <!-- LLAMADA FINAL: formulario de lista de espera (sin backend, el JS solo confirma) -->
-      <section id="lista" class="px-4 pb-24 sm:px-6">
+      <section id="lista" class="px-4 pb-section sm:px-6">
         <div class="relative mx-auto max-w-7xl overflow-hidden rounded-card bg-acid px-6 py-16 text-ink sm:px-12 lg:py-24" data-reveal>
           <!-- Sello giratorio con texto en circulo -->
           <svg class="absolute -top-10 -right-10 hidden size-56 opacity-90 md:block" viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="circle" d="M100,100 m-75,0 a75,75 0 1,1 150,0 a75,75 0 1,1 -150,0" /></defs>
-            <g class="origin-center motion-safe:animate-spin-slow [transform-box:fill-box]">
-              <text class="fill-ink font-display text-[19px] tracking-[0.2em] uppercase">
+            <g class="origin-center motion-safe:animate-spin-slow transform-fill">
+              <text class="fill-ink font-display text-stamp tracking-stamp uppercase">
                 <textPath href="#circle">Sin reventa ✦ Sin estafas ✦ Sin cargos ✦</textPath>
               </text>
             </g>
           </svg>
 
           <div class="grid gap-10 lg:grid-cols-2 lg:items-end">
-            <h2 class="font-display text-5xl leading-[0.9] uppercase sm:text-7xl lg:text-8xl">Sé de<br />los primeros</h2>
+            <h2 class="font-display text-headline uppercase">Sé de<br />los primeros</h2>
             <form id="waitlist" class="flex flex-col gap-3" novalidate>
               <label for="email" class="font-bold">Te avisamos cuando abramos en Madrid</label>
               <div class="flex flex-col gap-3 sm:flex-row">
                 <input id="email" name="email" type="email" required placeholder="tu@email.com" autocomplete="email"
-                  class="min-w-0 flex-1 rounded-chip border-2 border-ink bg-paper px-6 py-4 text-ink placeholder:text-ink/50 focus:outline-none focus-visible:ring-4 focus-visible:ring-ink/30" />
+                  class="min-w-0 flex-1 rounded-chip border-2 border-ink bg-paper px-6 py-4 text-ink placeholder:text-ink/60 focus:outline-none focus-visible:ring-4 focus-visible:ring-ink/30" />
                 <button type="submit" class="rounded-chip bg-ink px-8 py-4 font-bold text-acid transition hover:scale-105">Apuntarme</button>
               </div>
               <p id="waitlist-msg" class="min-h-6 text-sm font-medium" aria-live="polite"></p>
@@ -350,13 +354,13 @@
       </section>
     </main>
 
-    <footer class="border-t border-ink/10 dark:border-line">
-      <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-10 text-sm text-ink/60 sm:flex-row sm:items-center sm:justify-between sm:px-6 dark:text-smoke">
+    <footer class="border-t border-edge">
+      <div class="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-10 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <div class="flex items-center gap-3">
           <span class="grid size-16 place-items-center overflow-hidden rounded-full bg-cream">
             <img src="/logo.png" alt="" class="w-11/12 object-contain" width="1280" height="853" loading="lazy" />
           </span>
-          <p class="font-display text-2xl text-ink uppercase dark:text-paper">Akkorde<span class="text-acid-deep dark:text-acid">-on</span></p>
+          <p class="font-display text-2xl text-fg uppercase">Akkorde<span class="text-accent">-on</span></p>
         </div>
         <p>Proyecto de clase · U-tad 2026-27 · Los acordes de hoy no se repiten.</p>
       </div>

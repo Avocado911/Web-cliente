@@ -36,7 +36,11 @@ src/counter.js      contador del precio inflado
   - **Grid** para todo lo que es rejilla en dos dimensiones: los pasos (1 → 2 → 4 columnas), el bento de ventajas (6 columnas con `col-span` y `row-span`), el cartel (1 → 2 → 3), el hero y las cifras.
   - **Flex** para filas o columnas sueltas: nav, botones, cabeceras de sección, el interior de las tarjetas (`mt-auto` empuja el precio abajo) y la cinta de géneros.
   - Solo uso `absolute` para la decoración (halo, sello, letra gigante de las portadas).
-- **Modo oscuro**: `@custom-variant dark` con la clase `.dark` en `<html>`. Un script en el `<head>` la pone antes de pintar, según lo guardado o, si no hay nada, según el sistema. En claro el fondo es papel (`paper`/`bone`). El cartel queda como banda oscura en los dos temas porque las portadas de color lucen más sobre negro.
+- **Modo oscuro**: `@custom-variant dark` con la clase `.dark` en `<html>`. Un script en el `<head>` la pone antes de pintar, según lo guardado o, si no hay nada, según el sistema. Toda la página, cartel incluido, sigue al tema: en claro es papel (`paper`/`bone`) y en oscuro, negro de sala (`ink`/`coal`). Las portadas de color son iguales en los dos temas.
+- **Tokens semánticos de superficie**: en vez de repetir pares como `bg-bone dark:bg-coal`, los componentes usan `bg-surface`, `bg-raised`, `text-fg`, `text-muted`, `text-dim`, `border-edge`, `text-accent` y `text-alert`. Son variables (`--surface`, `--fg`…) que se definen en `:root` y se redefinen en `.dark`; `@theme inline` las convierte en utilidades. Cambiar de tema es cambiar seis variables, no tocar cada elemento.
+- **Contraste (WCAG AA)**: medí cada texto atenuado con la fórmula de contraste de WCAG. `ink/30` (2:1), `ink/40` (2,6:1), `smoke` sobre claro (2-2,3:1) y el rosa `hot` sobre papel (2,6-3:1) no llegaban, así que añadí `olive` para el texto secundario en claro (5,5-6,3:1), `dim` para lo atenuado a propósito (≥ 3,4:1 en los cuatro fondos; solo en texto grande) y `hot-deep` para el rosa sobre claro (4,6-5,3:1).
+- **Sin `overflow-x` en `body`**: cada elemento que se sale lo recorta su propio contenedor (el halo, el hero; la cinta girada, un envoltorio con `overflow-hidden`; el sello, la tarjeta final). Lo comprobé en Firefox a 360px y en los dos temas: el ancho de la página es 360 exactos, sin scroll horizontal.
+- **Escala en `@theme`**: titulares de sección con `text-section` y `text-headline` (`clamp()`, el mismo tamaño en todas las secciones), `text-giant`/`text-mega` para las cifras gigantes, `leading-poster`/`leading-crush`, espaciado vertical `section`/`section-lg` y `halo` para el tamaño del halo. Ya no quedan valores arbitrarios de color, tamaño ni interlineado (solo las columnas del hero, `grid-cols-[1.15fr_1fr]`).
 - **Animaciones (reto bonus)**:
   - Seis animaciones registradas en `@theme` como `--animate-*` con sus `@keyframes`: `rise`, `marquee`, `eq`, `float`, `spin-slow` y `glow`.
   - Una utilidad funcional `anim-delay-*` para escalonar las entradas.
@@ -50,10 +54,12 @@ src/counter.js      contador del precio inflado
 - **Prompts reales**:
   1. «Vamos a hacer la práctica 5 de web, la de Tailwind. Escríbelo tú, yo te digo qué cambiar y qué cosas hacer. Una landing de Akkorde-on, pero hazla a tope de guapa: moderna, con muchas animaciones.»
   2. Propuesta de la IA que acepté: «Proyecto Vite + tailwindcss + @tailwindcss/vite; fases: configuración y @theme → hero mobile-first → secciones con grid → modo oscuro → animación bonus → README, con un commit por fase.»
+  3. Tras la corrección (62/70 en la rúbrica), le pasé el feedback entero: «Aplica los cambios, arréglalo y mejóralo». Propuso tokens semánticos de superficie, nuevos colores medidos con la fórmula de contraste y recortar cada desborde en su contenedor; lo revisé y lo acepté.
 - **Cómo lo verifiqué**:
   - `npm run build` sin errores después de cada fase.
   - Comprobé que el CSS final lleva los `@keyframes` y las utilidades `anim-delay-*`.
   - Revisé la página en el navegador a 360, 768 y 1280px y en los dos temas, con reduced motion activado y navegando con el teclado.
+  - Después de la corrección: contraste calculado color a color y ancho de página medido a 360px en Firefox sin `overflow-x` en `body` (360 exactos en los dos temas).
 - **Qué escribí a mano**: los cambios que pedí sobre la propuesta (textos, colores y ajustes). Los textos de marca, la persona (Valentino) y la cifra de la OCU salen del kit común de mi equipo de PRO3.
 
 ## Autopsia
