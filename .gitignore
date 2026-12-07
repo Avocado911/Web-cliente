@@ -22,3 +22,7 @@ build/
 
 # Material del curso (U-tad): solo en local, no se redistribuye
 temario/
+
+# Material de Blackboard y chuletas de defensa: solo en local
+asignatura/
+arena/defensa-*/
