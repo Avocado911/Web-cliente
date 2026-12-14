@@ -5,34 +5,41 @@ import { SHELF_IDS } from "./types";
 // (servidor): el cliente avisa antes, pero quien manda es el servidor
 export const MAX_YEAR = new Date().getFullYear();
 
+// del formulario llega texto: "" tiene que ser "falta", no el numero 0
+// (Number("") es 0 y z.coerce lo daria por bueno)
+const emptyToUndefined = (value: unknown) =>
+  typeof value === "string" && value.trim() === "" ? undefined : value;
+
+// texto obligatorio con mensajes propios (si falta, zod diria "Invalid input")
+const text = (label: string, min: number, max: number) =>
+  z
+    .string({ message: `Falta ${label}` })
+    .trim()
+    .min(min, `${label[0].toUpperCase()}${label.slice(1)}: mínimo ${min} caracteres`)
+    .max(max, `Máximo ${max} caracteres`);
+
 export const bookInputSchema = z.object({
-  title: z
-    .string()
-    .trim()
-    .min(2, "El título necesita al menos 2 caracteres")
-    .max(120, "Máximo 120 caracteres"),
-  author: z
-    .string()
-    .trim()
-    .min(2, "El autor necesita al menos 2 caracteres")
-    .max(80, "Máximo 80 caracteres"),
-  // z.coerce porque del formulario llega texto ("1984"), no numeros
-  year: z.coerce
-    .number({ message: "El año tiene que ser un número" })
-    .int("El año tiene que ser entero")
-    .min(-3000, "Demasiado antiguo incluso para esta biblioteca")
-    .max(MAX_YEAR, "Ese libro aún no se ha escrito"),
-  pages: z.coerce
-    .number({ message: "Las páginas tienen que ser un número" })
-    .int("Las páginas tienen que ser un número entero")
-    .min(1, "Al menos una página")
-    .max(5000, "Ningún libro del fondo pasa de 5000 páginas"),
+  title: text("el título", 2, 120),
+  author: text("el autor", 2, 80),
+  // z.coerce porque del formulario llega texto ("1984"); el API manda numeros
+  year: z.preprocess(
+    emptyToUndefined,
+    z.coerce
+      .number({ message: "El año tiene que ser un número" })
+      .int("El año tiene que ser entero")
+      .min(-3000, "Demasiado antiguo incluso para esta biblioteca")
+      .max(MAX_YEAR, "Ese libro aún no se ha escrito"),
+  ),
+  pages: z.preprocess(
+    emptyToUndefined,
+    z.coerce
+      .number({ message: "Las páginas tienen que ser un número" })
+      .int("Las páginas tienen que ser un número entero")
+      .min(1, "Al menos una página")
+      .max(5000, "Ningún libro del fondo pasa de 5000 páginas"),
+  ),
   shelf: z.enum(SHELF_IDS, { message: "Elige una estantería" }),
-  summary: z
-    .string()
-    .trim()
-    .min(20, "Cuéntalo un poco más: mínimo 20 caracteres")
-    .max(400, "Máximo 400 caracteres"),
+  summary: text("el resumen", 20, 400),
 });
 
 export type BookInput = z.infer<typeof bookInputSchema>;

@@ -1,69 +1,67 @@
-import Image from "next/image";
+import Link from "next/link";
+import BookCard from "@/components/BookCard";
+import { getAllBooks } from "@/lib/catalog";
+import { SHELF_IDS, SHELVES } from "@/lib/types";
 
-export default function Home() {
+// portada: Server Component sin nada dinamico -> se genera en el build (SSG)
+// y se regenera cuando el API llama a revalidatePath al donar o retirar
+export default function HomePage() {
+  const books = getAllBooks();
+  const donated = books.filter((book) => book.donated).reverse();
+  // si nadie ha donado aun, se ensenan tres del fondo
+  const highlights = (donated.length > 0 ? donated : books).slice(0, 3);
+  const totalPages = books.reduce((sum, book) => sum + book.pages, 0);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="flex flex-col gap-12">
+      <section className="flex flex-col gap-4 py-6 text-center">
+        <p className="text-sm uppercase tracking-[0.3em] text-arcane">Servidor y cliente, unidos por fin</p>
+        <h1 className="font-serif text-5xl text-gold sm:text-6xl">Biblioteca Arcana</h1>
+        <p className="mx-auto max-w-2xl text-lg text-mist">
+          La biblioteca de la M2 a la M4 cierra la saga en Next.js: {books.length} volúmenes y{" "}
+          {totalPages.toLocaleString("es-ES")} páginas repartidos en {SHELF_IDS.length} estanterías.
+          Busca, guarda los tuyos y dona los que falten.
+        </p>
+        <div className="flex justify-center gap-3">
+          <Link href="/libros" className="rounded-md bg-arcane px-5 py-2 font-semibold text-ink hover:bg-gold">
+            Entrar al catálogo
+          </Link>
+          <Link href="/donar" className="rounded-md border border-line px-5 py-2 hover:border-arcane">
+            Donar un libro
+          </Link>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      <section aria-labelledby="estanterias">
+        <h2 id="estanterias" className="mb-4 font-serif text-2xl">Estanterías</h2>
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+          {SHELF_IDS.map((shelf) => {
+            const count = books.filter((book) => book.shelf === shelf).length;
+            return (
+              <li key={shelf}>
+                <Link
+                  href={`/libros?estanteria=${shelf}`}
+                  className="flex h-full flex-col rounded-lg border border-line bg-panel/60 p-4 hover:border-gold"
+                >
+                  <span className="font-serif text-lg">{SHELVES[shelf]}</span>
+                  <span className="text-sm text-mist">{count} {count === 1 ? "libro" : "libros"}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section aria-labelledby="destacados">
+        <h2 id="destacados" className="mb-4 font-serif text-2xl">
+          {donated.length > 0 ? "Últimas donaciones" : "Del fondo original"}
+        </h2>
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+          {highlights.map((book) => (
+            <BookCard key={book.slug} book={book} />
+          ))}
         </div>
-      </main>
+      </section>
     </div>
   );
 }
