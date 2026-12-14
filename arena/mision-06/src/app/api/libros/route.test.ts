@@ -56,6 +56,15 @@ describe("POST /api/libros", () => {
     expect(Object.keys(body.fields).sort()).toEqual(["pages", "shelf"]);
   });
 
+  it("regresión: null, false o [] en el año no cuelan como año 0", async () => {
+    // z.coerce hacia Number(null) === 0 y el libro se guardaba con year: 0
+    for (const year of [null, false, []]) {
+      const res = await post({ ...donation, year });
+      expect(res.status).toBe(400);
+      expect((await res.json()).fields).toHaveProperty("year");
+    }
+  });
+
   it("409 si el título ya está, aunque cambien tildes y mayúsculas", async () => {
     // "DRÁCULA" y "Drácula" dan el mismo slug: "dracula"
     const res = await post({ ...donation, title: "DRÁCULA" });
@@ -64,14 +73,21 @@ describe("POST /api/libros", () => {
 });
 
 describe("GET /api/libros", () => {
+  // se busca lo donado en el propio test: asi no depende de lo que haya en books.json
   it("filtra con los mismos parámetros que la página del catálogo", async () => {
-    const res = await GET(new Request("http://localhost/api/libros?q=le%20guin&orden=anio"));
+    await post(donation);
+    const res = await GET(new Request("http://localhost/api/libros?q=SAGAN&estanteria=clasicos"));
     const body = await res.json();
-    expect(body.total).toBe(2);
-    expect(body.books.map((book: { slug: string }) => book.slug)).toEqual([
-      "un-mago-de-terramar",
-      "la-mano-izquierda-de-la-oscuridad",
-    ]);
+    expect(res.status).toBe(200);
+    expect(body.total).toBe(1);
+    expect(body.books[0].slug).toBe("los-dragones-del-eden");
+  });
+
+  it("?slugs= devuelve solo los que existen (los que faltan, se retiraron)", async () => {
+    await post(donation);
+    const res = await GET(new Request("http://localhost/api/libros?slugs=los-dragones-del-eden,el-necronomicon"));
+    const body = await res.json();
+    expect(body.books.map((book: { slug: string }) => book.slug)).toEqual(["los-dragones-del-eden"]);
   });
 });
 

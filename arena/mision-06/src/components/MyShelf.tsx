@@ -1,6 +1,8 @@
 "use client";
-// consume el API propio desde el navegador: por cada favorito,
-// GET /api/libros/[slug]. Un 404 es un libro que ya se retiro
+// consume el API propio desde el navegador con una sola peticion:
+// GET /api/libros?slugs=a,b,c. Lo guardado que no vuelve es que se retiro.
+// BookCard es de servidor, pero importado desde aqui se ejecuta en el cliente:
+// todo lo que cuelga de un 'use client' es cliente (y BookCard no usa nada de servidor)
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useFavorites } from "@/lib/favorites";
@@ -22,15 +24,17 @@ export default function MyShelf() {
     let cancelled = false;
 
     async function load(slugs: string[]) {
+      // sin favoritos no hace falta preguntar al servidor
+      if (slugs.length === 0) {
+        setState({ status: "ready", books: [], missing: [] });
+        return;
+      }
       try {
-        const responses = await Promise.all(slugs.map((slug) => fetch(`/api/libros/${slug}`)));
-        const books: Book[] = [];
-        const missing: string[] = [];
-        for (const [i, res] of responses.entries()) {
-          if (res.ok) books.push(await res.json());
-          else if (res.status === 404) missing.push(slugs[i]);
-          else throw new Error(`El API respondió ${res.status}`);
-        }
+        const res = await fetch(`/api/libros?slugs=${slugs.map(encodeURIComponent).join(",")}`);
+        if (!res.ok) throw new Error(`El API respondió ${res.status}`);
+        const { books } = (await res.json()) as { books: Book[] };
+        const found = new Set(books.map((book) => book.slug));
+        const missing = slugs.filter((slug) => !found.has(slug));
         if (!cancelled) setState({ status: "ready", books, missing });
       } catch (err) {
         if (!cancelled) {

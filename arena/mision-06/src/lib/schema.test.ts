@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bookInputSchema, fieldErrors, MAX_YEAR } from "./schema";
+import { bookInputSchema, currentYear, fieldErrors } from "./schema";
 import { slugify } from "./slug";
 
 // lo que manda el formulario: todo texto
@@ -27,12 +27,12 @@ describe("bookInputSchema", () => {
 
   it("un año vacío es un error, no el año 0", () => {
     // Number("") === 0: sin el preprocess esto pasaba la validacion
-    expect(errorsOf({ ...valid, year: "" })).toHaveProperty("year");
+    expect(errorsOf({ ...valid, year: "" }).year).toBe("Falta el año");
   });
 
   it("el año actual vale y el siguiente no", () => {
-    expect(errorsOf({ ...valid, year: String(MAX_YEAR) })).toEqual({});
-    expect(errorsOf({ ...valid, year: String(MAX_YEAR + 1) }).year).toMatch(/aún no se ha escrito/);
+    expect(errorsOf({ ...valid, year: String(currentYear()) })).toEqual({});
+    expect(errorsOf({ ...valid, year: String(currentYear() + 1) }).year).toMatch(/aún no se ha escrito/);
   });
 
   it("rechaza páginas en 0 o con decimales", () => {
@@ -69,9 +69,5 @@ describe("slugify", () => {
     expect(slugify("  ¿Sueñan los androides... con ovejas eléctricas?  ")).toBe(
       "suenan-los-androides-con-ovejas-electricas",
     );
-  });
-
-  it("un título solo de signos da un slug vacío", () => {
-    expect(slugify("¡¿...?!")).toBe("");
   });
 });

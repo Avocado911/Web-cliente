@@ -4,12 +4,29 @@ import { SHELF_IDS } from "./types";
 
 // el mismo esquema valida en el formulario (cliente) y en el POST del API
 // (servidor): el cliente avisa antes, pero quien manda es el servidor
-export const MAX_YEAR = new Date().getFullYear();
 
-// del formulario llega texto: "" tiene que ser "falta", no el numero 0
-// (Number("") es 0 y z.coerce lo daria por bueno)
-const emptyToUndefined = (value: unknown) =>
-  typeof value === "string" && value.trim() === "" ? undefined : value;
+// se calcula en cada validacion: un servidor arrancado en diciembre
+// tiene que aceptar libros del ano nuevo en enero sin reiniciarse
+export function currentYear(): number {
+  return new Date().getFullYear();
+}
+
+// numeros: del formulario llegan como texto ("1977") y por el API como numero.
+// Nada de z.coerce: Number() convierte cualquier cosa (null -> 0, "" -> 0,
+// "0x10" -> 16, [] -> 0), como un atoi a ciegas en C. Aqui se decide a mano
+// que entra: un numero, un texto que sea un numero decimal y nada mas
+function toNumber(value: unknown): unknown {
+  if (typeof value === "number") return value;
+  if (typeof value !== "string") return value; // null, true, [] -> que falle
+  const text = value.trim();
+  if (text === "") return undefined; // vacio = "falta"
+  return /^-?\d+(\.\d+)?$/.test(text) ? Number(text) : Number.NaN;
+}
+
+// "Falta ..." si no viene; el otro mensaje si viene algo que no es un numero
+const numberError = (missing: string, wrong: string) => ({
+  error: (issue: { input?: unknown }) => (issue.input === undefined ? missing : wrong),
+});
 
 // texto obligatorio con mensajes propios (si falta, zod diria "Invalid input")
 const text = (label: string, min: number, max: number) =>
@@ -27,19 +44,18 @@ export const bookInputSchema = z.object({
     message: "El título necesita letras o números",
   }),
   author: text("el autor", 2, 80),
-  // z.coerce porque del formulario llega texto ("1984"); el API manda numeros
   year: z.preprocess(
-    emptyToUndefined,
-    z.coerce
-      .number({ message: "El año tiene que ser un número" })
+    toNumber,
+    z
+      .number(numberError("Falta el año", "El año tiene que ser un número"))
       .int("El año tiene que ser entero")
       .min(-3000, "Demasiado antiguo incluso para esta biblioteca")
-      .max(MAX_YEAR, "Ese libro aún no se ha escrito"),
+      .refine((year) => year <= currentYear(), "Ese libro aún no se ha escrito"),
   ),
   pages: z.preprocess(
-    emptyToUndefined,
-    z.coerce
-      .number({ message: "Las páginas tienen que ser un número" })
+    toNumber,
+    z
+      .number(numberError("Faltan las páginas", "Las páginas tienen que ser un número"))
       .int("Las páginas tienen que ser un número entero")
       .min(1, "Al menos una página")
       .max(5000, "Ningún libro del fondo pasa de 5000 páginas"),

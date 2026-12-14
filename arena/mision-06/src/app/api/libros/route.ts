@@ -5,12 +5,15 @@ import { filterBooks } from "@/lib/filter";
 import { bookInputSchema, fieldErrors } from "@/lib/schema";
 
 // GET /api/libros?q=dune&estanteria=fantasia&orden=anio -> 200 { total, books }
+// GET /api/libros?slugs=dune,solaris -> solo esos (los que existan)
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
+  const slugs = params.get("slugs");
   const books = filterBooks(getAllBooks(), {
     q: params.get("q") ?? undefined,
     shelf: params.get("estanteria") ?? undefined,
     sort: params.get("orden") ?? undefined,
+    slugs: slugs === null ? undefined : slugs.split(",").filter(Boolean),
   });
   return NextResponse.json({ total: books.length, books });
 }
