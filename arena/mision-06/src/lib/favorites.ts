@@ -1,6 +1,7 @@
-"use client";
 // estanteria personal en localStorage (la idea de la M2/M3, ahora en Next).
-// localStorage solo existe en el navegador: por eso todo esto es de cliente
+// Sin 'use client': no es un componente, es un modulo de hooks. Solo lo importan
+// componentes que ya son de cliente (FavoriteButton, MyShelf), y eso basta.
+// 'use client' marca una frontera, y la frontera esta en esos componentes
 import { useEffect, useState } from "react";
 
 const KEY = "arcana-estanteria";

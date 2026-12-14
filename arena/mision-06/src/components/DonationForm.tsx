@@ -44,7 +44,9 @@ export default function DonationForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(parsed.data),
       });
-      const body = await res.json();
+      // un 500 puede venir sin JSON: sin el catch, res.json() lanzaria y
+      // acabariamos diciendo "sin conexion", que es mentira
+      const body = await res.json().catch(() => ({}));
 
       if (res.status === 201) {
         router.push(`/libros/${body.slug}`);
@@ -56,7 +58,7 @@ export default function DonationForm() {
         setErrors(body.fields ?? {});
         setFormError(body.error);
       } else {
-        setFormError(body.error ?? `Error ${res.status}`);
+        setFormError(body.error ?? `La biblioteca ha fallado (error ${res.status}). Inténtalo más tarde.`);
       }
     } catch {
       setFormError("Sin conexión con la biblioteca. Inténtalo de nuevo.");

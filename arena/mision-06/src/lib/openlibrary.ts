@@ -25,6 +25,9 @@ export async function getWorkDetails(olWork: string): Promise<WorkDetails | null
   // ISR: la ficha de una obra casi nunca cambia, se revalida una vez al dia
   const res = await fetch(`https://openlibrary.org/works/${olWork}.json`, {
     next: { revalidate: 86400 },
+    // si OpenLibrary se cuelga sin responder, a los 5 s se aborta y el error
+    // llega a error.tsx; sin esto el fallback de Suspense se quedaria para siempre
+    signal: AbortSignal.timeout(5000),
   });
   // obra que no existe en OpenLibrary: no es un fallo nuestro, la ficha sale sin extra
   if (res.status === 404) return null;
