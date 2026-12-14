@@ -16,6 +16,8 @@ const text = (label: string, min: number, max: number) =>
   z
     .string({ message: `Falta ${label}` })
     .trim()
+    // vacio (o solo espacios) es "falta", no "demasiado corto"
+    .min(1, `Falta ${label}`)
     .min(min, `${label[0].toUpperCase()}${label.slice(1)}: mínimo ${min} caracteres`)
     .max(max, `Máximo ${max} caracteres`);
 
