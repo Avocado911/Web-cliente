@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { slugify } from "./slug";
 import { SHELF_IDS } from "./types";
 
 // el mismo esquema valida en el formulario (cliente) y en el POST del API
@@ -19,7 +20,10 @@ const text = (label: string, min: number, max: number) =>
     .max(max, `Máximo ${max} caracteres`);
 
 export const bookInputSchema = z.object({
-  title: text("el título", 2, 120),
+  // el slug sale del titulo: si no tiene ni una letra ni un numero, quedaria vacio
+  title: text("el título", 2, 120).refine((title) => slugify(title) !== "", {
+    message: "El título necesita letras o números",
+  }),
   author: text("el autor", 2, 80),
   // z.coerce porque del formulario llega texto ("1984"); el API manda numeros
   year: z.preprocess(
