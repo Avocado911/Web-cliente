@@ -8,8 +8,8 @@ import { SHELF_IDS, SHELVES } from "@/lib/types";
 export default function HomePage() {
   const books = getAllBooks();
   const donated = books.filter((book) => book.donated).reverse();
-  // si nadie ha donado aun, se ensenan tres del fondo
-  const highlights = (donated.length > 0 ? donated : books).slice(0, 3);
+  // si nadie ha donado aun, se ensenan cuatro del fondo
+  const highlights = (donated.length > 0 ? donated : books).slice(0, 4);
   const totalPages = books.reduce((sum, book) => sum + book.pages, 0);
 
   return (
@@ -56,7 +56,7 @@ export default function HomePage() {
         <h2 id="destacados" className="mb-4 font-serif text-2xl">
           {donated.length > 0 ? "Últimas donaciones" : "Del fondo original"}
         </h2>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
           {highlights.map((book) => (
             <BookCard key={book.slug} book={book} />
           ))}

@@ -65,7 +65,7 @@ export default function DonationForm() {
   }
 
   const input =
-    "w-full rounded-md border bg-panel px-3 py-2 focus:outline-none aria-[invalid=true]:border-ember border-line focus:border-arcane";
+    "min-h-11 w-full rounded-md border bg-panel px-3 py-2 focus:outline-none aria-[invalid=true]:border-ember border-line focus:border-arcane";
 
   // ayuda para no repetir label + input + error en cada campo
   function field(name: keyof Fields, label: string, control: React.ReactNode) {
