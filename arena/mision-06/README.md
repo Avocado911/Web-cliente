@@ -25,6 +25,7 @@ src/app/
 ├── page.tsx                   /  portada: estanterías y destacados (estática, SSG)
 ├── not-found.tsx              404 de cualquier URL que no existe
 ├── error.tsx                  red de seguridad para errores sin boundary más cercano
+├── global-error.tsx           si falla el propio layout raíz (lleva su <html> y <body>)
 ├── libros/
 │   ├── layout.tsx             layout anidado: menú de estanterías que no se desmonta
 │   ├── (listado)/
@@ -56,6 +57,8 @@ Todo es Server Component salvo las hojas que necesitan algo del navegador:
 | `DeleteBookButton` | `onClick`, `confirm()` y `DELETE` al API |
 | `error.tsx` (los dos) | los error boundaries de React siempre son de cliente |
 
+`lib/favorites.ts` (el hook `useFavorites`) no lleva `'use client'`: no es un componente sino un módulo que solo importan componentes que ya son de cliente, y la frontera se marca en ellos. `BookCard` es de servidor en el catálogo, pero dentro de `MyShelf` se ejecuta en el cliente, porque todo lo que importa un `'use client'` pasa a ser cliente. Puede hacerlo porque no usa nada exclusivo del servidor.
+
 Lo que cruza la frontera son datos serializables: un `slug` (string) o un `Book` (objeto plano), nunca funciones. El esquema de Zod (`lib/schema.ts`) se importa en los dos lados: el formulario lo usa para avisar antes y el `POST` para decidir de verdad.
 
 ## API propio
@@ -63,6 +66,7 @@ Lo que cruza la frontera son datos serializables: un `slug` (string) o un `Book`
 | Método y ruta | Respuestas |
 |---|---|
 | `GET /api/libros?q=&estanteria=&orden=` | **200** `{ total, books }` |
+| `GET /api/libros?slugs=dune,solaris` | **200** solo los que existen (la estantería personal los pide de una vez) |
 | `POST /api/libros` | **201** libro creado con cabecera `Location` · **400** si el cuerpo no es JSON o los datos no valen (con el error de cada campo) · **409** si ya hay un libro con ese título |
 | `GET /api/libros/[slug]` | **200** libro · **404** |
 | `DELETE /api/libros/[slug]` | **204** sin cuerpo · **403** si es del fondo original · **404** |
@@ -71,45 +75,55 @@ Lo consumen la propia app (`DonationForm` con POST, `MyShelf` con GET y `DeleteB
 
 ## Datos y errores
 
-- **Fetch en servidor:** `WorkDetails` es un Server Component `async` que pide la obra a OpenLibrary con `next: { revalidate: 86400 }` (ISR: una ficha casi nunca cambia). El navegador nunca habla con OpenLibrary, salvo para las imágenes de portada.
+- **Fetch en servidor:** `WorkDetails` es un Server Component `async` que pide la obra a OpenLibrary con `next: { revalidate: 86400 }` (ISR: una ficha casi nunca cambia) y un tiempo máximo de 5 s (`AbortSignal.timeout`). El navegador nunca habla con OpenLibrary, salvo para las imágenes de portada.
 - **Streaming:** la ficha sale enseguida y el bloque de OpenLibrary llega después, dentro de `<Suspense>`.
-- **Errores:** si OpenLibrary devuelve 404, la ficha sale sin el bloque extra; si falla de otra forma (caída, 5xx, sin red), el error sube a `libros/[slug]/error.tsx`, que ofrece `retry()`. En Next 16.3+ `retry()` vuelve a pedir el segmento al servidor; `reset()` solo repintaría lo que ya había.
-- **Not found:** `notFound()` en la ficha y en `generateMetadata`, con `not-found.tsx` propio, más uno global para cualquier URL.
+- **Errores:** si OpenLibrary devuelve 404, la ficha sale sin el bloque extra; si falla de otra forma (caída, 5xx, sin red o más de 5 s sin responder), el error sube a `libros/[slug]/error.tsx`, que ofrece `retry()`. En Next 16.3+ `retry()` vuelve a pedir el segmento al servidor; `reset()` solo repintaría lo que ya había.
+- **Not found:** la ficha llama a `notFound()` y se pinta su `not-found.tsx` con estado 404; `generateMetadata` solo pone el título «Libro no encontrado». Hay además un `not-found.tsx` global para cualquier URL.
+- **Parámetros de la URL:** `searchParams` se trata como lo que es, `string | string[] | undefined`: con `?q=a&q=b` se usa el primero y un `?orden=` desconocido pasa a «título». Antes, un parámetro repetido tiraba la página con un 500.
 
 ## Tests (extra U7)
 
-`npm run test:run`: 30 tests en 4 ficheros, todos en verde.
+`npm run test:run`: 37 tests en 6 ficheros, todos en verde.
 
 - `lib/filter.test.ts`: búsqueda sin tildes ni mayúsculas, solo espacios, estantería inventada (se ignora en vez de vaciar la lista), orden, y que la función no muta el array que recibe.
-- `lib/schema.test.ts`: casos límite del esquema (año vacío, año actual frente al siguiente, páginas 0 o con decimales, título de solo espacios) y de `slugify`.
-- `app/api/libros/route.test.ts`: los handlers se llaman directamente con un `Request` y se comprueba cada código de estado de la tabla de arriba. Solo se simula `revalidatePath`, que necesita el servidor de Next (es una frontera, no la lógica que se prueba).
+- `lib/schema.test.ts`: casos límite del esquema: año vacío («Falta el año», no el año 0), año actual frente al siguiente, páginas 0 o con decimales, textos que `Number()` sí convertiría (`"0x10"`, `"1e3"`) y título de solo espacios.
+- `app/api/libros/route.test.ts`: los handlers se llaman directamente con un `Request` y se comprueba cada código de estado de la tabla de arriba, más `?slugs=`. Solo se simula `revalidatePath`, que necesita el servidor de Next (es una frontera, no la lógica que se prueba). No dependen de qué libros traiga `books.json`.
 - `components/DonationForm.test.tsx` (RTL, jsdom): con el formulario vacío no se llama al API, se pinta el 409 del servidor, el 201 navega a la ficha nueva y llegan números al API, y un fallo de red no borra lo escrito. Se busca por etiqueta y rol, sin `data-testid`.
+- `components/SearchBox.test.tsx` (RTL y timers falsos): al montarse no pide nada, el *debounce* hace una sola petición, y si la URL cambia por fuera el input se pone al día sin pedir otra página.
+- `lib/favorites.test.ts`: `localStorage` con basura (JSON roto, un objeto, un array con números) no rompe la estantería.
 
-**Test de regresión:** pensando casos límite salió que un título como `¡¿!?` pasaba la validación (más de 2 caracteres), pero su slug quedaba vacío y el libro acababa en `/libros/`. Primero escribí el test, que salió en rojo; después añadí un `refine` al esquema y pasó a verde. El test se queda en la suite.
+**Tests de regresión** (primero el test en rojo, después el arreglo):
+1. Un título como `¡¿!?` pasaba la validación (más de 2 caracteres), pero su slug quedaba vacío y el libro acababa en `/libros/`. Se arregló con un `refine`.
+2. Con `z.coerce.number()`, un `POST` con `"year": null`, `false` o `[]` guardaba el libro con año 0, porque `Number(null) === 0`. Se arregló cambiando `coerce` por una conversión explícita que solo acepta números y textos numéricos.
 
 ## Decisiones
 
 - **Filtrar en el servidor con `searchParams`** y no en el cliente con `useState`. La URL se puede compartir y recargar (`/libros?estanteria=gotico&q=drac`), al navegador llega la lista ya filtrada y la misma función `filterBooks` sirve a la página y al `GET` del API.
 - **Sin librería de formularios:** a diferencia de la M4, aquí el formulario tiene seis campos y una sola petición. Con `useState` y el esquema de Zod se ve mejor qué pasa en cada código de estado.
 - **Portadas con `<img>`** y no con `next/image`, que queda fuera del temario de la U6.
+- **Sin `generateStaticParams` en `/libros/[slug]`.** Lo probé para generar en el build las 15 fichas del fondo, pero eso hace que el build dependa de OpenLibrary: sin red, `next build` falla con «Error occurred prerendering page "/libros/el-hobbit"» y no se puede desplegar. Preferí que la ficha se pinte bajo demanda y que la caché esté en el `fetch` (`revalidate` de un día): el resultado es casi igual de rápido y un servicio externo no puede bloquear un despliegue.
 - `create-next-app` activa **Cache Components** por defecto en la 16.5. Lo quité de `next.config.ts`, como avisa el tema 6, porque cambia las reglas de `params` y de `revalidate`.
+- **Límites asumidos:** el `DELETE` no pide autenticación (cualquiera puede retirar un libro donado, nunca uno del fondo) y el `POST` no tiene límite de peticiones. El temario no incluye autenticación; en un producto real serían lo primero junto con la base de datos.
 
 ## Uso de IA
 
-- **Herramienta:** Claude Code (Claude, de Anthropic) como agente de código en la terminal, en modo agente.
-- **Qué partes:** el agente generó el proyecto (estructura de rutas, API, componentes, tests y el borrador de este README). Yo le marqué el alcance y la continuidad con las misiones anteriores, revisé lo que hizo y lo probé en el navegador.
+- **Herramienta:** Claude Code (Claude, de Anthropic) como agente de código en la terminal.
+- **Qué partes:** el agente generó el código (rutas, API, componentes, tests) y el borrador de este README. Yo marqué el alcance, organicé la revisión y decidí qué se cambiaba.
 - **Prompts reales:**
-  - "Vale, vamos a hacer la última entrega de web, ¿no? (...) la que ya lleva el testing."
   - "No, tú dale. (...) hazla toda la práctica básicamente entera y después me haces un resumen de lo que has hecho y lo abro y veo qué se puede cambiar."
-- **Instrucciones que le di:** ceñirse al enunciado y al temario de la U6 y la U7 (nada fuera de ahí), código e identificadores en inglés y comentarios en castellano, y commits por fases en vez de un volcado final.
-- **Dónde se equivocó y cómo se detectó:**
-  - Dejó `cacheComponents: true`, que trae por defecto `create-next-app` 16.5. Se vio comparándolo con el aviso del tema 6 antes de escribir código.
-  - Con `z.coerce.number()`, un año vacío del formulario se convertía en `0` y pasaba la validación (`Number("") === 0`). Se detectó al probar el `POST` con campos vacíos y se arregló con un `preprocess`; hay un test que lo cubre.
-  - El título sin letras ni números (slug vacío), descrito arriba en el test de regresión.
-  - Con el formulario vacío, el mensaje era "mínimo 2 caracteres" en vez de "Falta el autor". Lo destapó el test de RTL.
-  - El buscador hacía un `router.replace` nada más montarse, una petición al servidor inútil. Se arregló guardando en un `useRef` la última URL pedida.
-  - En `error.tsx` el temario usa `reset()`, pero en Next 16.3+ la forma recomendada es `retry()`. Se comprobó en la documentación que trae `node_modules/next/dist/docs` (lo pide el `AGENTS.md` del proyecto).
-- **Cómo se verificó:** `npm run build` sin errores ni avisos de ESLint, `tsc` sin errores, los 30 tests en verde y `curl` contra `next start` para cada código de estado del API (200, 201, 204, 400, 403, 404, 409), más `/libros/no-existe` → 404. También se probó la ficha sin salida a internet: OpenLibrary falla y aparece el `error.tsx`.
+  - "Pon a una gente a revisar el código (...) para que no tenga tu sesgo. Dale contexto el justo y que lo revise todo (...) así como lo hace el profe."
+- **Instrucciones que le di:** ceñirse al enunciado y al temario de la U6 y la U7, seguir con la Biblioteca Arcana de las misiones anteriores, código en inglés y comentarios en castellano, y commits por fases.
+- **Cómo lo supervisé:** cuando el agente dio la app por terminada, pedí que la revisara **un segundo agente sin el contexto del primero**. Solo recibió el enunciado, la rúbrica y el temario, para que no diera por bueno lo que el primero ya creía resuelto. Su informe encontró fallos que el primero había pasado por alto, y decidí aplicarlos todos. También pregunté por qué Next 16 y no otra versión (es la última y la que pide el enunciado) y qué era el indicador de las Dev Tools (solo existe en `npm run dev`).
+- **Dónde se equivocó el agente y cómo se detectó:**
+  - Dejó `cacheComponents: true`, que trae por defecto `create-next-app` 16.5. Se vio comparándolo con el aviso del tema 6.
+  - Su primer arreglo del año 0 solo cubría el texto vacío del formulario. El revisor comprobó que por el API `null`, `false` o `[]` seguían colando. Ahora es la regresión 2.
+  - Un parámetro repetido en la URL (`/libros?q=a&q=b`) daba un 500: el tipo de `searchParams` estaba mal declarado. Lo detectó el revisor.
+  - El buscador se desincronizaba de la URL con el botón atrás o con el menú de estanterías: el estado se inicializaba una sola vez a partir de las props. Lo detectó el revisor y ahora hay un test que lo cubre.
+  - El README decía que `generateMetadata` llamaba a `notFound()`, y no era así. Lo detectó el revisor.
+  - El formulario decía «Sin conexión» cuando el servidor daba un 500 sin JSON. El `fetch` a OpenLibrary no tenía tiempo límite. Faltaba `global-error.tsx`. Los tres los detectó el revisor.
+  - El título sin letras (regresión 1) y el mensaje «mínimo 2 caracteres» para un campo vacío salieron al escribir los tests.
+  - En `error.tsx` el temario usa `reset()`, pero en Next 16.3+ la forma recomendada es `retry()`. Se comprobó en la documentación que trae `node_modules/next/dist/docs`.
+- **Cómo se verificó:** `npm run build` sin errores, `tsc` y ESLint limpios, los 37 tests en verde y `curl` contra `next start` para cada código de estado del API (200, 201, 204, 400, 403, 404, 409) y para los casos del revisor (`?q=a&q=b`, `?orden=xxx`, `"year": null`).
 
 ## Autopsia
 
