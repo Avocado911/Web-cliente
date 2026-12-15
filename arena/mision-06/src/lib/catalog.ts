@@ -1,5 +1,5 @@
 import seed from "@/data/books.json";
-import type { BookInput } from "./schema";
+import type { BookInput, BookPatch } from "./schema";
 import { slugify } from "./slug";
 import type { Book } from "./types";
 
@@ -42,6 +42,19 @@ export function removeBook(slug: string): RemoveResult {
   if (!list[index].donated) return "protected";
   list.splice(index, 1);
   return "removed";
+}
+
+export type UpdateResult = { ok: true; book: Book } | { ok: false; reason: "not-found" | "protected" };
+
+// cambia solo los campos que llegan. El titulo no se toca: de el sale el slug,
+// y cambiarlo romperia los enlaces y las estanterias guardadas con el slug viejo
+export function updateBook(slug: string, changes: BookPatch): UpdateResult {
+  const book = getBook(slug);
+  if (!book) return { ok: false, reason: "not-found" };
+  // como en removeBook: el fondo original es de solo lectura
+  if (!book.donated) return { ok: false, reason: "protected" };
+  Object.assign(book, changes);
+  return { ok: true, book: { ...book } };
 }
 
 // solo para los tests: vuelve a la semilla

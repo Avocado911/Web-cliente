@@ -1,6 +1,7 @@
 import { revalidatePath } from "next/cache";
 import { NextResponse } from "next/server";
-import { getBook, removeBook } from "@/lib/catalog";
+import { getBook, removeBook, updateBook } from "@/lib/catalog";
+import { bookPatchSchema, fieldErrors } from "@/lib/schema";
 
 // en Next 16 params es una promesa: sin await, slug seria undefined
 type Context = { params: Promise<{ slug: string }> };
@@ -13,6 +14,40 @@ export async function GET(_request: Request, { params }: Context) {
     return NextResponse.json({ error: "Ese libro no está en la biblioteca" }, { status: 404 });
   }
   return NextResponse.json(book);
+}
+
+// PATCH /api/libros/mi-libro -> 200 libro cambiado · 400 datos mal · 403 fondo original · 404 no esta
+// PATCH y no PUT: solo llegan los campos que cambian, no el libro entero
+export async function PATCH(request: Request, { params }: Context) {
+  const { slug } = await params;
+  let body: unknown;
+  try {
+    body = await request.json();
+  } catch {
+    return NextResponse.json({ error: "El cuerpo no es JSON válido" }, { status: 400 });
+  }
+
+  const parsed = bookPatchSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json(
+      { error: "Datos no válidos", fields: fieldErrors(parsed.error) },
+      { status: 400 },
+    );
+  }
+
+  const result = updateBook(slug, parsed.data);
+  if (!result.ok && result.reason === "not-found") {
+    return NextResponse.json({ error: "Ese libro no está en la biblioteca" }, { status: 404 });
+  }
+  if (!result.ok) {
+    return NextResponse.json(
+      { error: "Los libros del fondo original no se pueden cambiar" },
+      { status: 403 },
+    );
+  }
+
+  revalidatePath("/", "layout");
+  return NextResponse.json(result.book);
 }
 
 // DELETE /api/libros/mi-libro -> 204 borrado · 403 fondo original · 404 no esta

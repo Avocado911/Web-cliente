@@ -4,16 +4,33 @@ import { addBook, getAllBooks } from "@/lib/catalog";
 import { filterBooks } from "@/lib/filter";
 import { bookInputSchema, fieldErrors } from "@/lib/schema";
 
+// la estanteria personal pide a la vez lo guardado; mas de esto ya no es un
+// uso normal y solo serviria para hacer trabajar al servidor de balde
+export const MAX_SLUGS = 50;
+// la forma que deja slugify(): minusculas, numeros y guiones sueltos
+const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
 // GET /api/libros?q=dune&estanteria=fantasia&orden=anio -> 200 { total, books }
-// GET /api/libros?slugs=dune,solaris -> solo esos (los que existan)
+// GET /api/libros?slugs=dune,solaris -> solo esos (los que existan) · 400 si la lista no vale
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
-  const slugs = params.get("slugs");
+  const raw = params.get("slugs");
+  let slugs: string[] | undefined;
+  if (raw !== null) {
+    slugs = raw.split(",").filter(Boolean);
+    if (slugs.length > MAX_SLUGS) {
+      return NextResponse.json({ error: `Como mucho ${MAX_SLUGS} libros por petición` }, { status: 400 });
+    }
+    // uno mal formado no puede existir: es un error de quien llama, no un "no esta"
+    if (!slugs.every((slug) => SLUG.test(slug))) {
+      return NextResponse.json({ error: "Algún slug no tiene un formato válido" }, { status: 400 });
+    }
+  }
   const books = filterBooks(getAllBooks(), {
     q: params.get("q") ?? undefined,
     shelf: params.get("estanteria") ?? undefined,
     sort: params.get("orden") ?? undefined,
-    slugs: slugs === null ? undefined : slugs.split(",").filter(Boolean),
+    slugs,
   });
   return NextResponse.json({ total: books.length, books });
 }

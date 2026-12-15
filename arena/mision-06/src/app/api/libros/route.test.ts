@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { resetCatalog } from "@/lib/catalog";
-import { DELETE, GET as getOne } from "./[slug]/route";
-import { GET, POST } from "./route";
+import { DELETE, GET as getOne, PATCH } from "./[slug]/route";
+import { GET, MAX_SLUGS, POST } from "./route";
 
 // revalidatePath necesita el servidor de Next en marcha: fuera de el se simula.
 // Es una frontera (la cache de Next), no la logica que se prueba
@@ -88,6 +88,56 @@ describe("GET /api/libros", () => {
     const res = await GET(new Request("http://localhost/api/libros?slugs=los-dragones-del-eden,el-necronomicon"));
     const body = await res.json();
     expect(body.books.map((book: { slug: string }) => book.slug)).toEqual(["los-dragones-del-eden"]);
+  });
+
+  it("400 si ?slugs= trae más de la cuenta o algo que no puede ser un slug", async () => {
+    const many = Array.from({ length: MAX_SLUGS + 1 }, (_, i) => `libro-${i}`).join(",");
+    expect((await GET(new Request(`http://localhost/api/libros?slugs=${many}`))).status).toBe(400);
+    // justo en el limite si vale
+    const enough = Array.from({ length: MAX_SLUGS }, (_, i) => `libro-${i}`).join(",");
+    expect((await GET(new Request(`http://localhost/api/libros?slugs=${enough}`))).status).toBe(200);
+    for (const bad of ["Dune", "../etc", "dune--2", "-dune", "dra%CC%81cula"]) {
+      expect((await GET(new Request(`http://localhost/api/libros?slugs=${bad}`))).status).toBe(400);
+    }
+  });
+});
+
+describe("PATCH /api/libros/[slug]", () => {
+  function patch(slug: string, body: unknown) {
+    return PATCH(
+      new Request("http://localhost", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: typeof body === "string" ? body : JSON.stringify(body),
+      }),
+      ctx(slug),
+    );
+  }
+
+  it("200 con el libro cambiado, solo en los campos enviados, y el cambio se queda", async () => {
+    await post(donation);
+    const res = await patch("los-dragones-del-eden", { pages: "300" });
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ pages: 300, year: 1977, author: "Carl Sagan" });
+    const again = await getOne(new Request("http://localhost"), ctx("los-dragones-del-eden"));
+    expect((await again.json()).pages).toBe(300);
+  });
+
+  it("400 con JSON roto, cuerpo vacío, un campo mal o el título (cambiaría el slug)", async () => {
+    await post(donation);
+    expect((await patch("los-dragones-del-eden", "{roto")).status).toBe(400);
+    expect((await patch("los-dragones-del-eden", {})).status).toBe(400);
+
+    const wrong = await patch("los-dragones-del-eden", { year: null });
+    expect(wrong.status).toBe(400);
+    expect((await wrong.json()).fields.year).toBeDefined();
+
+    expect((await patch("los-dragones-del-eden", { title: "Otro título" })).status).toBe(400);
+  });
+
+  it("403 en el fondo original y 404 si no existe", async () => {
+    expect((await patch("dune", { pages: 1 })).status).toBe(403);
+    expect((await patch("el-necronomicon", { pages: 1 })).status).toBe(404);
   });
 });
 

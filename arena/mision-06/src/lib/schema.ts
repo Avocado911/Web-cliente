@@ -66,6 +66,17 @@ export const bookInputSchema = z.object({
 
 export type BookInput = z.infer<typeof bookInputSchema>;
 
+// PATCH: los mismos campos y reglas, pero todos opcionales y sin titulo.
+// strict(): un campo que no existe (o el titulo, o el slug) es un 400 y no se
+// ignora en silencio, para que quien llama sepa que ese cambio no se ha hecho
+export const bookPatchSchema = bookInputSchema
+  .omit({ title: true })
+  .partial()
+  .strict()
+  .refine((changes) => Object.keys(changes).length > 0, { message: "No hay nada que cambiar" });
+
+export type BookPatch = z.infer<typeof bookPatchSchema>;
+
 // errores de zod -> { campo: "mensaje" }, lo que pinta el formulario
 export function fieldErrors(error: z.ZodError): Record<string, string> {
   const errors: Record<string, string> = {};
