@@ -39,10 +39,12 @@ src/app/
 ├── donar/page.tsx             /donar  formulario que hace POST al API
 └── api/libros/
     ├── route.ts               GET (lista filtrada) · POST (donar)
-    └── [slug]/route.ts        GET (un libro) · DELETE (retirar)
+    └── [slug]/route.ts        GET (un libro) · PATCH (corregir uno donado) · DELETE (retirar)
 ```
 
 `(listado)` es un grupo de rutas: no añade nada a la URL, pero deja el `loading.tsx` del catálogo fuera de `/libros/[slug]`. Si estuviera en `libros/`, una ficha que no existe empezaría a enviarse con estado 200 y el esqueleto antes de saberse que es un 404 (la trampa del tema 6). Comprobado: `/libros/no-existe` responde **404** con `noindex`.
+
+La ficha no tiene `loading.tsx` propio a propósito: volvería a abrir la misma trampa (un `loading.tsx` envuelve la página en un `<Suspense>`, la respuesta sale con 200 y el `notFound()` llega tarde). Lo único lento de la ficha es OpenLibrary, y ya tiene su `<Suspense>` con su propio aviso de carga.
 
 ## Frontera servidor / cliente
 
@@ -57,7 +59,7 @@ Todo es Server Component salvo las hojas que necesitan algo del navegador:
 | `DeleteBookButton` | `onClick`, `confirm()` y `DELETE` al API |
 | `error.tsx` (los dos) | los error boundaries de React siempre son de cliente |
 
-`lib/favorites.ts` (el hook `useFavorites`) no lleva `'use client'`: no es un componente sino un módulo que solo importan componentes que ya son de cliente, y la frontera se marca en ellos. `BookCard` es de servidor en el catálogo, pero dentro de `MyShelf` se ejecuta en el cliente, porque todo lo que importa un `'use client'` pasa a ser cliente. Puede hacerlo porque no usa nada exclusivo del servidor.
+`lib/favorites.ts` (el hook `useFavorites`) no lleva `'use client'`: no es un componente sino un módulo que solo importan componentes que ya son de cliente, y la frontera se marca en ellos. Para que eso no dependa de acordarse, el módulo empieza con `import "client-only"`: si algún Server Component lo importa, `next build` falla con «You're importing a component that imports client-only…» en vez de reventar en tiempo de ejecución al llamar a `useState` o a `localStorage`. Comprobado importándolo a propósito desde `donar/page.tsx`. `BookCard` es de servidor en el catálogo, pero dentro de `MyShelf` se ejecuta en el cliente, porque todo lo que importa un `'use client'` pasa a ser cliente. Puede hacerlo porque no usa nada exclusivo del servidor.
 
 Lo que cruza la frontera son datos serializables: un `slug` (string) o un `Book` (objeto plano), nunca funciones. El esquema de Zod (`lib/schema.ts`) se importa en los dos lados: el formulario lo usa para avisar antes y el `POST` para decidir de verdad.
 
@@ -66,12 +68,15 @@ Lo que cruza la frontera son datos serializables: un `slug` (string) o un `Book`
 | Método y ruta | Respuestas |
 |---|---|
 | `GET /api/libros?q=&estanteria=&orden=` | **200** `{ total, books }` |
-| `GET /api/libros?slugs=dune,solaris` | **200** solo los que existen (la estantería personal los pide de una vez) |
+| `GET /api/libros?slugs=dune,solaris` | **200** solo los que existen (la estantería personal los pide de una vez) · **400** si pasan de 50 o alguno no tiene forma de slug (`Dune`, `../etc`) |
 | `POST /api/libros` | **201** libro creado con cabecera `Location` · **400** si el cuerpo no es JSON o los datos no valen (con el error de cada campo) · **409** si ya hay un libro con ese título |
 | `GET /api/libros/[slug]` | **200** libro · **404** |
+| `PATCH /api/libros/[slug]` | **200** libro cambiado · **400** si el cuerpo no es JSON, viene vacío, un campo no vale o se intenta cambiar el título · **403** fondo original · **404** |
 | `DELETE /api/libros/[slug]` | **204** sin cuerpo · **403** si es del fondo original · **404** |
 
-Lo consumen la propia app (`DonationForm` con POST, `MyShelf` con GET y `DeleteBookButton` con DELETE) y cualquiera con `curl`. Tras un POST o un DELETE se llama a `revalidatePath("/", "layout")` para que la portada estática y los contadores del menú se vuelvan a generar.
+`PATCH` y no `PUT`: solo llegan los campos que cambian. Reutiliza el esquema de Zod del `POST` (`bookInputSchema.omit({ title }).partial().strict()`), así que las reglas son las mismas. El título no se puede cambiar porque de él sale el slug: cambiarlo rompería los enlaces y las estanterías guardadas con el slug viejo. Con `strict()`, un campo de más es un 400 y no se ignora en silencio.
+
+Lo consumen la propia app (`DonationForm` con POST, `MyShelf` con GET y `DeleteBookButton` con DELETE) y cualquiera con `curl` (el `PATCH`, de momento, solo desde fuera). Tras un POST, un PATCH o un DELETE se llama a `revalidatePath("/", "layout")` para que la portada estática y los contadores del menú se vuelvan a generar.
 
 ## Datos y errores
 
@@ -83,7 +88,7 @@ Lo consumen la propia app (`DonationForm` con POST, `MyShelf` con GET y `DeleteB
 
 ## Tests (extra U7)
 
-`npm run test:run`: 37 tests en 6 ficheros, todos en verde.
+`npm run test:run`: 55 tests en 9 ficheros, todos en verde.
 
 - `lib/filter.test.ts`: búsqueda sin tildes ni mayúsculas, solo espacios, estantería inventada (se ignora en vez de vaciar la lista), orden, y que la función no muta el array que recibe.
 - `lib/schema.test.ts`: casos límite del esquema: año vacío («Falta el año», no el año 0), año actual frente al siguiente, páginas 0 o con decimales, textos que `Number()` sí convertiría (`"0x10"`, `"1e3"`) y título de solo espacios.
@@ -91,6 +96,10 @@ Lo consumen la propia app (`DonationForm` con POST, `MyShelf` con GET y `DeleteB
 - `components/DonationForm.test.tsx` (RTL, jsdom): con el formulario vacío no se llama al API, se pinta el 409 del servidor, el 201 navega a la ficha nueva y llegan números al API, y un fallo de red no borra lo escrito. Se busca por etiqueta y rol, sin `data-testid`.
 - `components/SearchBox.test.tsx` (RTL y timers falsos): al montarse no pide nada, el *debounce* hace una sola petición, y si la URL cambia por fuera el input se pone al día sin pedir otra página.
 - `lib/favorites.test.ts`: `localStorage` con basura (JSON roto, un objeto, un array con números) no rompe la estantería.
+- `lib/catalog.test.ts`: el almacén por separado del API: `getAllBooks` da una copia, el duplicado con otras tildes, el fondo protegido al retirar y al cambiar, y `resetCatalog`.
+- `lib/query.test.ts`: la URL del buscador sale limpia (sin `?` vacío ni el orden por defecto) y codificada, y `firstParam` con claves repetidas.
+- `components/MyShelf.test.tsx` (RTL): sin favoritos no llama al API; un libro que el API ya no devuelve se avisa y se puede quitar; **si los favoritos cambian a media carga, la respuesta vieja se descarta aunque llegue la última** (las dos respuestas se resuelven a mano en orden inverso), y un 500 se enseña como error. Comprobado que el test de la respuesta vieja falla si se quita la cancelación del `useEffect`.
+- En `route.test.ts`, además, el `PATCH` (200, 400, 403, 404) y el 400 de `?slugs=` (justo en el límite de 50 vale, uno más no).
 
 **Tests de regresión** (primero el test en rojo, después el arreglo):
 1. Un título como `¡¿!?` pasaba la validación (más de 2 caracteres), pero su slug quedaba vacío y el libro acababa en `/libros/`. Se arregló con un `refine`.
@@ -103,6 +112,7 @@ Lo consumen la propia app (`DonationForm` con POST, `MyShelf` con GET y `DeleteB
 - **Portadas con `<img>`** y no con `next/image`, que queda fuera del temario de la U6.
 - **Sin `generateStaticParams` en `/libros/[slug]`.** Lo probé para generar en el build las 15 fichas del fondo, pero eso hace que el build dependa de OpenLibrary: sin red, `next build` falla con «Error occurred prerendering page "/libros/el-hobbit"» y no se puede desplegar. Preferí que la ficha se pinte bajo demanda y que la caché esté en el `fetch` (`revalidate` de un día): el resultado es casi igual de rápido y un servicio externo no puede bloquear un despliegue.
 - `create-next-app` activa **Cache Components** por defecto en la 16.5. Lo quité de `next.config.ts`, como avisa el tema 6, porque cambia las reglas de `params` y de `revalidate`.
+- **Biblioteca de demostración, dicho en la propia app.** `/donar` avisa de que las donaciones viven en la memoria del servidor (se pierden al reiniciarlo y, en Vercel, cada instancia tiene su copia) y la ficha de un libro donado lo marca como «(demo)». Ver la Autopsia, punto 2.
 - **Límites asumidos:** el `DELETE` no pide autenticación (cualquiera puede retirar un libro donado, nunca uno del fondo) y el `POST` no tiene límite de peticiones. El temario no incluye autenticación; en un producto real serían lo primero junto con la base de datos.
 
 ## Uso de IA
@@ -124,7 +134,8 @@ Lo consumen la propia app (`DonationForm` con POST, `MyShelf` con GET y `DeleteB
   - El formulario decía «Sin conexión» cuando el servidor daba un 500 sin JSON. El `fetch` a OpenLibrary no tenía tiempo límite. Faltaba `global-error.tsx`. Los tres los detectó el revisor.
   - El título sin letras (regresión 1) y el mensaje «mínimo 2 caracteres» para un campo vacío salieron al escribir los tests.
   - En `error.tsx` el temario usa `reset()`, pero en Next 16.3+ la forma recomendada es `retry()`. Se comprobó en la documentación que trae `node_modules/next/dist/docs`.
-- **Cómo se verificó:** `npm run build` sin errores, `tsc` y ESLint limpios, los 37 tests en verde y `curl` contra `next start` para cada código de estado del API (200, 201, 204, 400, 403, 404, 409) y para los casos del revisor (`?q=a&q=b`, `?orden=xxx`, `"year": null`).
+- **Segunda vuelta, con el feedback de la Arena (97):** apliqué los puntos de mejora uno a uno: `client-only` en el hook, validación de `?slugs=`, `PATCH`, aviso de demo en la interfaz y los tests que faltaban (`catalog`, `query`, `MyShelf`). No añadí `loading.tsx` a la ficha ni `generateStaticParams` porque los dos reabren problemas ya explicados (el 200 del esqueleto y el build atado a OpenLibrary).
+- **Cómo se verificó:** `npm run build` sin errores, `tsc` y ESLint limpios, los 55 tests en verde y `curl` contra `next start` para cada código de estado del API (200, 201, 204, 400, 403, 404, 409, también los del `PATCH`) y para los casos del revisor (`?q=a&q=b`, `?orden=xxx`, `"year": null`).
 
 ## Autopsia
 

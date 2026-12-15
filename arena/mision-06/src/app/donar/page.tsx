@@ -12,6 +12,12 @@ export default function DonatePage() {
           Si falta en las estanterías, añádelo. Se valida aquí y otra vez en el servidor
           (<code className="text-arcane">POST /api/libros</code>).
         </p>
+        {/* honestidad con el usuario: los datos viven en memoria (ver la Autopsia del README) */}
+        <p role="note" className="mt-3 rounded-md border border-gold/40 p-3 text-sm text-mist">
+          <strong className="text-gold">Biblioteca de demostración.</strong> Las donaciones se guardan
+          en la memoria del servidor: desaparecen cuando se reinicia y, en producción, puede que no
+          las vea quien entre por otra instancia.
+        </p>
       </header>
       <DonationForm />
     </div>

@@ -53,7 +53,9 @@ export default async function BookPage({ params }: Props) {
             {book.donated && (
               <div>
                 <dt className="sr-only">Origen</dt>
-                <dd className="text-gold">Donado por un lector</dd>
+                <dd className="text-gold" title="Las donaciones son de demostración: se pierden al reiniciar el servidor">
+                  Donado por un lector (demo)
+                </dd>
               </div>
             )}
           </dl>
