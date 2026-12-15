@@ -4,7 +4,13 @@
 
 Misión M6 de la WebI Arena: "Boss Final: Next.js". Servidor y cliente, unidos por fin.
 
+**En producción (Vercel):** https://web-cliente-flax.vercel.app
+
 La Biblioteca Arcana de la [M2](../mision-02), la [M3](../mision-03) y la [M4](../mision-04) cierra la saga en **Next.js 16 con App Router**. Es un catálogo de 15 libros repartidos en cinco estanterías. Se puede buscar, ordenar, abrir la ficha de cada libro (con datos de OpenLibrary pedidos desde el servidor), guardar libros en una estantería personal y donar libros nuevos a través de un **API propio** (`/api/libros`). Los tests (Vitest y React Testing Library) son el extra de la U7.
+
+## Despliegue
+
+Desplegada en **Vercel**: https://web-cliente-flax.vercel.app . El proyecto de Vercel apunta al repo Web-cliente con *Root Directory* `arena/mision-06`, así que solo construye esta misión, y cada push a `main` vuelve a desplegar. No hace falta configurar nada más: Vercel detecta Next.js y no hay variables de entorno. Comprobado en producción: `/libros/no-existe` da 404, el `PATCH` a un libro del fondo da 403 y `?slugs=Dune` da 400. Las donaciones viven en la memoria de cada instancia (ver la Autopsia, punto 2), y la app lo avisa.
 
 ## Cómo arrancarlo
 
