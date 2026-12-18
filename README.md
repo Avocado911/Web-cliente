@@ -24,6 +24,9 @@ Web-cliente/
 | [mision-01](arena/mision-01) | El Despertar del DOM: Memoria Arcana | Completado |
 | [mision-02](arena/mision-02) | Async Odyssey: Biblioteca Arcana | Completado |
 | [mision-03](arena/mision-03) | Reactor Core: Biblioteca Arcana en React | Completado |
+| [mision-04](arena/mision-04) | Full Contact Forms | Completado |
+| [mision-05](arena/mision-05) | Pixel Perfect | Completado |
+| [mision-06](arena/mision-06) | Boss Final: Next.js | Completado |
 
 ## Unidad 1 — Introducción a JavaScript y al cliente web
 
@@ -77,7 +80,60 @@ Enunciados en [ejercicios/tema-02](ejercicios/tema-02). Completados: 1-13.
 | Misión | [3 · Operación TypeScript](cuaderno/tema-02/misiones/mision-3-operacion-typescript) | Completado |
 | Reto jefe | [Atlas multiverso](cuaderno/tema-02/reto-jefe/atlas-multiverso) | Completado |
 
+## Unidad 3 — React core
+
+### Ejercicios propuestos (apuntes)
+
+Proyecto unico en [ejercicios/tema-03](ejercicios/tema-03) con los enunciados en su README. Completados: 1-10.
+
+### Cuaderno 3
+
+Proyecto unico en [cuaderno/tema-03](cuaderno/tema-03). Cuaderno 3 completo (nivel 1, 3 misiones y reto jefe «Memoria Cosmica»). Actividad A1: [code review](ejercicios/discernment/A1-code-review-replicante).
+
+## Unidad 4 — Formularios y peticiones HTTP
+
+### Ejercicios propuestos (apuntes)
+
+Proyecto unico en [ejercicios/tema-04](ejercicios/tema-04) con los enunciados en su README. Completados: 1-12.
+
+### Cuaderno 4
+
+Proyecto unico en [cuaderno/tema-04](cuaderno/tema-04). Cuaderno 4 completo (nivel 1, misiones HackU-tad, TiendaLab y Agora, reto jefe «Mission Control»).
+
+## Unidad 5 — Tailwind CSS
+
+### Ejercicios propuestos (apuntes)
+
+Proyecto unico en [ejercicios/tema-05](ejercicios/tema-05) con los enunciados en su README. Completados: 1-11.
+
+### Cuaderno 5
+
+Proyecto unico en [cuaderno/tema-05](cuaderno/tema-05). Cuaderno 5 completo (nivel 1, misiones Lumen, DevFolio y Aurora UI, reto jefe «PulseBoard»).
+
+## Unidad 6 — Framework Next.js
+
+### Ejercicios propuestos (apuntes)
+
+Proyecto unico en [ejercicios/tema-06](ejercicios/tema-06) con los enunciados en su README. Completados: 1-10.
+
+### Cuaderno 6
+
+Proyecto unico en [cuaderno/tema-06](cuaderno/tema-06). Cuaderno 6 completo (nivel 1, misiones Portfolio, Bazar galactico y Libro de visitas, reto jefe «La Gaceta»).
+
+## Unidad 7 — Testing con Vitest y React Testing Library
+
+### Ejercicios propuestos (apuntes)
+
+Proyecto unico en [ejercicios/tema-07](ejercicios/tema-07) con los enunciados en su README. Completados: 1-10.
+
+Reto «La regresion documentada» = ejercicio 10.
+
 ## Tecnologías
 
 - Unidad 1: HTML, CSS y JavaScript puro (sin frameworks ni librerías).
 - Unidad 2: JavaScript moderno con módulos ES, npm, Vite y TypeScript.
+- Unidad 3: React 19 con Vite.
+- Unidad 4: React Hook Form, Zod y TanStack Query.
+- Unidad 5: Tailwind CSS v4.
+- Unidad 6: Next.js 16 (App Router) con TypeScript.
+- Unidad 7: Vitest y React Testing Library.
