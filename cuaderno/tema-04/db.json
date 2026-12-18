@@ -1,0 +1,7 @@
+{
+  "tareas": [
+    { "id": "1", "titulo": "Reservar el aula para la charla", "responsable": "Ana", "estado": "pendiente", "horas": 2 },
+    { "id": "2", "titulo": "Disenar el cartel del evento", "responsable": "Luis", "estado": "en-curso", "horas": 6 },
+    { "id": "3", "titulo": "Preparar el acta de la reunion", "responsable": "Marta", "estado": "hecha", "horas": 1 }
+  ]
+}

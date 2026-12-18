@@ -1,0 +1,71 @@
+.app {
+  display: grid;
+  grid-template-columns: 16rem 1fr;
+  gap: 2rem;
+  min-height: 100vh;
+  text-align: left;
+}
+
+nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem;
+  border-right: 1px solid #8884;
+}
+
+nav h1 {
+  font-size: 1.2rem;
+}
+
+nav button.activo {
+  outline: 2px solid currentColor;
+}
+
+main {
+  padding: 1rem;
+}
+
+/* estilos comunes de formularios y feedback para todos los ejercicios */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  max-width: 28rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+input[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border: 2px solid #c62828;
+}
+
+.error {
+  color: #c62828;
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.exito {
+  color: #2e7d32;
+}
+
+fieldset {
+  border: 1px solid #8884;
+}
+
+pre {
+  white-space: pre-wrap;
+  background: #8881;
+  padding: 0.6rem;
+}
+
+.ayuda {
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
