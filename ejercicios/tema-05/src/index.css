@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+/* el modo oscuro va por clase (la clase dark en <html>), no por la preferencia del sistema */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* tokens del ejercicio 7: se convierten en utilidades bg-marca, font-display, 3xl:... */
+@theme {
+  --color-marca: #6d28d9;
+  --color-marca-claro: #a78bfa;
+  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --breakpoint-3xl: 1920px;
+}

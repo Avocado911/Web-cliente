@@ -1,0 +1,24 @@
+@import 'tailwindcss';
+
+/* modo oscuro por clase: la clase dark va en <html> */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* tokens de Aurora UI (mision 3): rampa en oklch, fuente display y radio de tarjeta */
+  --color-aurora-50: oklch(0.97 0.02 190);
+  --color-aurora-100: oklch(0.94 0.045 190);
+  --color-aurora-200: oklch(0.88 0.075 190);
+  --color-aurora-300: oklch(0.8 0.1 190);
+  --color-aurora-400: oklch(0.71 0.115 190);
+  --color-aurora-500: oklch(0.6 0.115 190);
+  --color-aurora-600: oklch(0.5 0.1 190);
+  --color-aurora-700: oklch(0.42 0.085 190);
+  --font-display: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 1rem;
+
+  /* tokens de PulseBoard (reto): acento, superficies y ancho de la sidebar */
+  --color-pulse: oklch(0.55 0.2 275);
+  --color-pulse-soft: oklch(0.95 0.03 275);
+  --color-pulse-dark: oklch(0.25 0.06 275);
+  --spacing-sidebar: 16rem;
+}
