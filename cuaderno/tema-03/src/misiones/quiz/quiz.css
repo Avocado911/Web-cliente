@@ -1,0 +1,4 @@
+.opciones { list-style: none; padding: 0; display: grid; gap: 0.4rem; max-width: 24rem; }
+.opciones button { width: 100%; text-align: left; }
+.opciones button.correcta { background: #2e9e4f; color: white; }
+.opciones button.incorrecta { background: #c0392b; color: white; }

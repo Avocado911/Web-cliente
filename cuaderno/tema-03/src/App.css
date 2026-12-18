@@ -25,3 +25,7 @@ nav button.activo {
 main {
   padding: 1rem;
 }
+
+section button, section input, section select { margin: 0 0.3rem 0.3rem 0; }
+.ficha { border: 1px solid #8886; border-radius: 8px; padding: 0.4rem 1rem; margin-bottom: 0.8rem; }
+.hecha { text-decoration: line-through; opacity: 0.6; }

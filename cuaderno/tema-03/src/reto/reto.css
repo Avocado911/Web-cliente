@@ -1,0 +1,3 @@
+.tablero { display: grid; grid-template-columns: repeat(4, 5rem); gap: 0.5rem; margin-top: 1rem; }
+.carta { height: 5rem; font-size: 2rem; }
+.carta.resuelta { opacity: 0.4; }

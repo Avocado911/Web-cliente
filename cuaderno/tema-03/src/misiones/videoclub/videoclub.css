@@ -1,0 +1,4 @@
+.rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr)); gap: 0.8rem; margin-top: 1rem; }
+.pelicula { padding: 0.6rem 1rem; border-radius: 8px; }
+.pelicula-claro { background: #f4f4f4; color: #222; }
+.pelicula-oscuro { background: #222; color: #f4f4f4; }

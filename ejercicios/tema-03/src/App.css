@@ -25,3 +25,12 @@ nav button.activo {
 main {
   padding: 1rem;
 }
+
+section button, section input { margin: 0 0.3rem 0.3rem 0; }
+.tarjeta { border: 1px solid #8886; border-radius: 8px; padding: 0.6rem 1rem; margin-bottom: 0.8rem; }
+.online { color: #1a9a3c; }
+.hecha { text-decoration: line-through; opacity: 0.6; }
+.reloj { font-size: 2rem; font-variant-numeric: tabular-nums; }
+.panel { padding: 1rem; border-radius: 8px; }
+.panel-claro { background: #f4f4f4; color: #222; }
+.panel-oscuro { background: #222; color: #f4f4f4; }
