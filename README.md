@@ -257,8 +257,8 @@ Proyecto único en [ejercicios/tema-07](ejercicios/tema-07). La unidad no tiene 
 | Actividad | Unidad | Nombre | Estado |
 |---|---|---|---|
 | [A1](ejercicios/discernment/A1-code-review-replicante) | 3 | Code review al replicante | Completado |
-| A2 | 5 | Prompt battle: la misma card, tres prompts | Pendiente |
-| A3 | 6 | La frontera rota | Pendiente |
+| [A2](ejercicios/discernment/A2-prompt-battle) | 5 | Prompt battle: la misma card, tres prompts | Completado |
+| [A3](ejercicios/discernment/A3-frontera-rota) | 6 | La frontera rota | Completado |
 
 ## Tecnologías
 

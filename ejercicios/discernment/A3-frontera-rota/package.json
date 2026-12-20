@@ -1,0 +1,23 @@
+{
+  "name": "a3-frontera-rota",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "original": "next dev original --port 3001",
+    "build:original": "next build original",
+    "dev": "next dev corregido",
+    "build": "next build corregido",
+    "start": "next start corregido"
+  },
+  "dependencies": {
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "typescript": "^5"
+  }
+}
