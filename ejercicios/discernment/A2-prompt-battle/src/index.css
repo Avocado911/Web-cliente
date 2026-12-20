@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* modo oscuro por clase, para poder comparar las cuatro cards en los dos temas con un boton */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* tokens que nombran los prompts 3 y 4: escala brand, escala ink de neutros y dos radios */
+@theme {
+  --color-brand-50: #eef6ff;
+  --color-brand-100: #d9eaff;
+  --color-brand-200: #bcdbff;
+  --color-brand-300: #8ec5ff;
+  --color-brand-400: #59a4fb;
+  --color-brand-500: #3483f6;
+  --color-brand-600: #1e64eb;
+  --color-brand-700: #1a4fd8;
+  --color-brand-800: #1c41af;
+  --color-brand-900: #1d3b8a;
+
+  --color-ink-50: #f7f7f8;
+  --color-ink-100: #eeeef0;
+  --color-ink-200: #d9d9de;
+  --color-ink-300: #b8b8c1;
+  --color-ink-400: #91919e;
+  --color-ink-500: #737383;
+  --color-ink-600: #5d5d6b;
+  --color-ink-700: #4c4c57;
+  --color-ink-800: #2f2f37;
+  --color-ink-900: #1c1c22;
+  --color-ink-950: #111114;
+
+  --radius-card: 1rem;
+  --radius-control: 0.5rem;
+}
