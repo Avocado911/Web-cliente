@@ -260,6 +260,12 @@ Proyecto único en [ejercicios/tema-07](ejercicios/tema-07). La unidad no tiene 
 | [A2](ejercicios/discernment/A2-prompt-battle) | 5 | Prompt battle: la misma card, tres prompts | Completado |
 | [A3](ejercicios/discernment/A3-frontera-rota) | 6 | La frontera rota | Completado |
 
+## Uso de IA
+
+Los ejercicios propuestos y los cuadernos los podría hacer yo; uso Claude Code para ganar tiempo, pero con una condición: antes de que la IA escriba los ejercicios de un tema, me hace un test por tema y por sección con preguntas pensadas para pillarme, y solo si lo paso con 9/10 escribe el código. Después lo reviso, lo ejecuto y compruebo que cumple el enunciado.
+
+Las misiones de la Arena llevan su propia declaración en el README de cada una.
+
 ## Tecnologías
 
 - Unidad 1: HTML, CSS y JavaScript puro (sin frameworks ni librerías).
