@@ -216,7 +216,7 @@ Proyecto único en [ejercicios/tema-06](ejercicios/tema-06); cada ejercicio es u
 | [07](ejercicios/tema-06) | Metadata estática y `generateMetadata` | Completado |
 | [08](ejercicios/tema-06) | Server Action + `useActionState` + `useFormStatus` | Completado |
 | [09](ejercicios/tema-06) | Route Handler GET/POST | Completado |
-| [10](ejercicios/tema-06) | Mini-blog con ISR, `not-found` y comentarios | Completado (falta desplegar en Vercel) |
+| [10](ejercicios/tema-06) | Mini-blog con ISR, `not-found` y comentarios ([en producción](https://web1-ejercicios-u6.vercel.app/blog)) | Completado |
 
 ### Cuaderno 6
 
@@ -231,7 +231,7 @@ Proyecto único en [cuaderno/tema-06](cuaderno/tema-06); cada ejercicio es una r
 | Misión | [1 · Operación Portfolio](cuaderno/tema-06/src/app/portfolio) | Completado |
 | Misión | [2 · El bazar galáctico](cuaderno/tema-06/src/app/bazar) | Completado |
 | Misión | [3 · El libro de visitas](cuaderno/tema-06/src/app/visitas) | Completado |
-| Reto jefe | [La Gaceta](cuaderno/tema-06/src/app/gaceta) | Completado (falta desplegar en Vercel) |
+| Reto jefe | [La Gaceta](cuaderno/tema-06/src/app/gaceta) ([en producción](https://web1-gaceta.vercel.app/gaceta)) | Completado |
 
 ## Unidad 7 — Testing con Vitest y React Testing Library
 

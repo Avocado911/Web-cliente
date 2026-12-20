@@ -46,15 +46,10 @@ Los datos de tareas y comentarios viven en memoria del servidor (`globalThis`, v
 - La validación de formularios es a mano (sin zod), porque la unidad no la exige.
 - Los comentarios usan una `key` en el formulario para reponer lo escrito si hay error y vaciarlo si se publica.
 
-## Despliegue en Vercel (pendiente del estudiante)
+## Despliegue en Vercel
 
-El ejercicio 10 pide desplegar el resultado. No se puede hacer desde aquí; pasos:
+**En producción:** https://web1-ejercicios-u6.vercel.app (el ejercicio 10 en `/blog`).
 
-1. Subir el repositorio a GitHub (`git push`).
-2. En vercel.com: Add New → Project → importar el repositorio.
-3. En «Root Directory» elegir `ejercicios/tema-06` (Vercel detecta Next.js solo).
-4. Deploy. Después, cada `git push` despliega de nuevo.
-5. Alternativa por terminal: `npx vercel` dentro de `ejercicios/tema-06`.
-6. Anotar aquí la URL pública: _pendiente_.
+Proyecto de Vercel `web1-ejercicios-u6` sobre este repositorio, con *Root Directory* `ejercicios/tema-06`: cada `git push` a `main` vuelve a desplegar. Sin variables de entorno. Comprobado en producción (2026-12-20): todas las rutas dan 200, `/productos/5` lleva su título de `generateMetadata`, `/blog/primeros-pasos-con-next` abre el post y un slug inexistente da 404.
 
 Limitación conocida: en Vercel (serverless) los datos en memoria (tareas y comentarios) pueden desaparecer entre peticiones, porque cada instancia tiene su propia memoria.

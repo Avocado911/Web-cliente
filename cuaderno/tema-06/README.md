@@ -40,16 +40,11 @@ Todo es Server Component salvo tres ficheros con `'use client'`, cada uno en una
 
 `params` y `searchParams` se esperan siempre con `await`. Los datos en memoria (visitas y comentarios) viven en `globalThis` y se vacían al reiniciar el servidor.
 
-## Despliegue de La Gaceta (pendiente del estudiante)
+## Despliegue de La Gaceta
 
-El reto jefe pide desplegar en Vercel con URL pública (rúbrica: 🥇 con URL funcionando y despliegue por push). No se puede hacer desde aquí; pasos:
+**En producción:** https://web1-gaceta.vercel.app (La Gaceta en `/gaceta`; el resto del cuaderno, en sus rutas).
 
-1. Subir el repositorio a GitHub.
-2. En vercel.com: Add New → Project → importar el repositorio.
-3. En «Root Directory» poner `cuaderno/tema-06` (Vercel detecta Next.js).
-4. Deploy; después cada `git push` vuelve a desplegar.
-5. Alternativa: `npx vercel` dentro de `cuaderno/tema-06`.
-6. Apuntar aquí la URL pública: _pendiente_.
+Proyecto de Vercel `web1-gaceta` sobre este repositorio, con *Root Directory* `cuaderno/tema-06`: cada `git push` a `main` vuelve a desplegar (lo que pide la rúbrica para la 🥇). Comprobado en producción (2026-12-20): todas las rutas del cuaderno dan 200, `/gaceta/1` abre el artículo con su título y `/gaceta/9999` da 404.
 
 Limitación conocida: en serverless (Vercel) los comentarios en memoria pueden desaparecer entre peticiones, porque cada instancia tiene su propia memoria. No hay secretos ni variables de entorno en este proyecto.
 
